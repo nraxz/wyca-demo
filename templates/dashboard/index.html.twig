@@ -21,6 +21,21 @@
 
 {% block main %}
 
+    <div class="alert alert-info demo-dashboard-intro mb-3" role="status">
+        <div class="d-flex">
+            <div class="me-3">
+                <i class="fas fa-info-circle fa-lg"></i>
+            </div>
+            <div>
+                <h3 class="alert-title mb-1">WYCA demonstration workspace</h3>
+                <p class="mb-0">
+                    Explore seeded users, directorates and timesheets.
+                    None of this data is real — it was generated to show how the system works for West Yorkshire Combined Authority BAU recording.
+                </p>
+            </div>
+        </div>
+    </div>
+
     {% if widgets is empty %}
         {{ widgets.nothing_found() }}
     {% else %}

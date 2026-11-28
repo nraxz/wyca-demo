@@ -245,18 +245,19 @@ final class SeedWycaDemoCommand extends Command
      */
     private function createActivities(): array
     {
-        $names = [
-            'Project delivery',
-            'Governance & reporting',
-            'Stakeholder engagement',
-            'Admin & BAU',
-            'Training',
-            'Meetings',
+        $defs = [
+            'Project delivery' => 'Delivery work on programmes and projects across directorates.',
+            'Governance & reporting' => 'Board packs, performance reporting and assurance activity.',
+            'Stakeholder engagement' => 'Partner, member and public engagement activity.',
+            'Admin & BAU' => 'Day-to-day corporate and directorate administration.',
+            'Training' => 'Learning, development and capability building.',
+            'Meetings' => 'Internal meetings, workshops and stand-ups.',
         ];
         $activities = [];
-        foreach ($names as $name) {
+        foreach ($defs as $name => $comment) {
             $activity = new Activity();
             $activity->setName($name);
+            $activity->setComment($comment);
             $activity->setVisible(true);
             $this->em->persist($activity);
             $activities[$name] = $activity;

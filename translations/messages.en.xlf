@@ -2218,6 +2218,22 @@
         <source>absence_type.overbooking.help.time_off</source>
         <target>0 = overbooking is not allowed. Number of hours the working time account may go into the negative.</target>
       </trans-unit>
+      <trans-unit id="wycaAct1" resname="activity.scope">
+        <source>activity.scope</source>
+        <target>Scope</target>
+      </trans-unit>
+      <trans-unit id="wycaAct2" resname="activity.scope_global">
+        <source>activity.scope_global</source>
+        <target>Global</target>
+      </trans-unit>
+      <trans-unit id="wycaAct3" resname="activity.scope_global_help">
+        <source>activity.scope_global_help</source>
+        <target>Available across all projects</target>
+      </trans-unit>
+      <trans-unit id="wycaAct4" resname="activity.scope_project">
+        <source>activity.scope_project</source>
+        <target>Project-specific</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

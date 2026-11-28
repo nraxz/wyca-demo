@@ -82,8 +82,8 @@ final class ActivityController extends AbstractController
         $table->setReloadEvents('kimai.activityUpdate kimai.activityDelete kimai.activityTeamUpdate');
 
         $table->addColumn('name', ['class' => 'alwaysVisible']);
-        $table->addColumn('project', ['class' => 'd-none']);
-        $table->addColumn('comment', ['class' => 'd-none', 'title' => 'description']);
+        $table->addColumn('project', ['class' => '']);
+        $table->addColumn('comment', ['class' => '', 'title' => 'description']);
         $table->addColumn('number', ['class' => 'd-none w-min', 'title' => 'activity_number']);
 
         foreach ($metaColumns as $metaColumn) {
@@ -100,7 +100,7 @@ final class ActivityController extends AbstractController
 
         $table->addColumn('billable', ['class' => 'd-none text-center w-min', 'orderBy' => false]);
         $table->addColumn('team', ['class' => 'text-center w-min', 'orderBy' => false]);
-        $table->addColumn('visible', ['class' => 'd-none text-center w-min']);
+        $table->addColumn('visible', ['class' => 'text-center w-min']);
         $table->addColumn('actions', ['class' => 'actions']);
 
         $page = $this->createPageSetup();
