@@ -63,6 +63,24 @@ Drop plugin folders into `./plugins/`, then install any that are not yet set up:
 
 This copies missing plugins into `var/plugins/`, runs each plugin installer, and refreshes the cache (uses the Docker `kimai` service when it is running). Re-run installers with `./install-plugins.sh --force`.
 
+### Database dump (local Docker)
+
+Export a full MySQL dump from the `sqldb` container (password is prompted; do not put it on the command line):
+
+```bash
+docker compose --env-file .env.docker exec -T sqldb \
+  mysqldump --no-tablespaces -u kimai -p kimai > tmp/kimai-full-dump.sql
+```
+
+Or with a container id / name:
+
+```bash
+docker exec -i <mysql-container> \
+  mysqldump --no-tablespaces -u kimai -p kimai > /path/to/kimai-full-dump.sql
+```
+
+Defaults (see `.env.docker`): database/user `kimai`, host port `3307`.
+
 ## Roadmap and releases
 
 You can see a rough development [roadmap](https://roadmap.kimai.org/roadmap), which is open for changes and input from the community, your [ideas](https://roadmap.kimai.org/) are welcome.
