@@ -178,9 +178,14 @@ class InvoiceService
 
     public function getInvoiceFile(Invoice $invoice): ?\SplFileInfo
     {
-        $invoiceDirectory = $this->getInvoicesDirectory();
         $filename = $invoice->getInvoiceFilename();
-        $full = $invoiceDirectory . $filename;
+        if ($filename === null || $filename === '') {
+            return null;
+        }
+
+        // Download only needs a readable file. Avoid getDataDirectory('invoices'),
+        // which requires the directory to be writable and fails after CLI seeds run as root.
+        $full = $this->fileHelper->getDataDirectory() . 'invoices/' . $filename;
 
         if (is_file($full) && is_readable($full)) {
             return new \SplFileInfo($full);

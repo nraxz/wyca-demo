@@ -11,6 +11,8 @@ namespace App\Command;
 
 use App\Entity\Activity;
 use App\Entity\Customer;
+use App\Entity\Invoice;
+use App\Entity\InvoiceTemplate;
 use App\Entity\Project;
 use App\Entity\Team;
 use App\Entity\Timesheet;
@@ -18,6 +20,7 @@ use App\Entity\User;
 use App\Entity\UserPreference;
 use App\Repository\UserRepository;
 use App\User\UserService;
+use App\Utils\FileHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -31,7 +34,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  *
  * @codeCoverageIgnore
  */
-#[AsCommand(name: 'aariva:seed-demo', description: 'Seed Aariva product/CTTC demo customers, projects, users and timesheets')]
+#[AsCommand(name: 'aariva:seed-demo', description: 'Seed Aariva product/CTTC demo customers, projects, users, timesheets and invoices')]
 final class SeedAarivaDemoCommand extends Command
 {
     private const PASSWORD = 'AarivaDemo1!';
@@ -41,6 +44,8 @@ final class SeedAarivaDemoCommand extends Command
     private const CTTC_REVENUE_TARGET = 26000.0;
     private const FREELANCER_PAYOUT_TARGET = 22000.0;
     private const INTERNAL_MIN_HOURLY = 8.0;
+    private const INVOICE_TEMPLATE_NAME = 'Aariva Default PDF';
+    private const VAT_RATE = 20.0;
 
     /** @var list<string> */
     private const FREELANCERS = ['jayandra', 'mala', 'brodrigo'];
@@ -48,10 +53,17 @@ final class SeedAarivaDemoCommand extends Command
     /** @var list<string> */
     private const UNPAID_ACCRUAL = ['ram', 'naresh'];
 
+    /** @var list<string> */
+    private const INVOICE_TEMPLATE_NAMES = [
+        self::INVOICE_TEMPLATE_NAME,
+        'Aariva Timesheet HTML',
+    ];
+
     public function __construct(
         private readonly EntityManagerInterface $em,
         private readonly UserService $userService,
-        private readonly UserRepository $userRepository
+        private readonly UserRepository $userRepository,
+        private readonly FileHelper $fileHelper
     ) {
         parent::__construct();
     }
@@ -81,11 +93,17 @@ final class SeedAarivaDemoCommand extends Command
 
         $users = $this->createUsers($io);
         $customers = $this->createCustomers();
+        $template = $this->createInvoiceTemplates($customers['aariva']);
+        $customers['cttc']->setInvoiceTemplate($template);
+        $customers['cttc']->setInvoiceEmail('accounts@cttc-demo.example');
+        $customers['cttc']->setInvoiceText('CTTC delivery — Actor Portal and SMS programmes.');
+        $this->em->persist($customers['cttc']);
         $activities = $this->createGlobalActivities();
         $projects = $this->createProjects($customers);
         $this->createTeams($users, $customers, $projects);
         $count = $this->createTimesheets($users, $projects, $activities);
         $totals = $this->applyFinancialTargets();
+        $invoiceCount = $this->createSampleInvoices($users['naresh'], $customers, $totals['cttc_revenue']);
 
         $this->em->flush();
 
@@ -96,6 +114,8 @@ final class SeedAarivaDemoCommand extends Command
             'Customers: Aariva Internal, CTTC',
             'Projects: HireView, ShareTheWow, Aariva AI, PinDiff, Actor Portal, SMS',
             'Timesheet entries: ' . $count,
+            'Invoice templates: ' . implode(', ', self::INVOICE_TEMPLATE_NAMES),
+            'Sample invoices: ' . $invoiceCount . ' (new / pending / paid / canceled)',
             sprintf('CTTC revenue (billed): £%s', number_format($totals['cttc_revenue'], 2)),
             sprintf('Freelancer payout (paid): £%s', number_format($totals['freelancer_payout'], 2)),
             sprintf('Ram + Naresh accrued (not paid yet): £%s', number_format($totals['unpaid_accrual'], 2)),
@@ -109,10 +129,19 @@ final class SeedAarivaDemoCommand extends Command
     {
         $customers = $this->em->getRepository(Customer::class)->findBy(['name' => [self::MARKER, self::CTTC_NAME]]);
         if ($customers === []) {
+            $this->purgeInvoiceTemplates();
+            $this->purgeInvoiceFiles();
+
             return;
         }
 
         $customerIds = array_map(static fn (Customer $c) => $c->getId(), $customers);
+
+        $this->em->createQuery('DELETE FROM App\Entity\Invoice i WHERE i.customer IN (:customers)')
+            ->setParameter('customers', $customers)
+            ->execute();
+        $this->purgeInvoiceTemplates();
+        $this->purgeInvoiceFiles();
         $projectIds = $this->em->createQueryBuilder()
             ->select('p.id')
             ->from(Project::class, 'p')
@@ -203,6 +232,9 @@ final class SeedAarivaDemoCommand extends Command
             $user->setTimezone(self::TZ);
             $user->setPreferenceValue(UserPreference::HOURLY_RATE, $def[4]);
             $user->setPreferenceValue(UserPreference::INTERNAL_RATE, $def[5]);
+            foreach (User::WIZARDS as $wizard) {
+                $user->setWizardAsSeen($wizard);
+            }
             $this->userService->saveUser($user);
             $users[$username] = $user;
         }
@@ -398,6 +430,242 @@ final class SeedAarivaDemoCommand extends Command
         $this->em->flush();
 
         return $count;
+    }
+
+    private function createInvoiceTemplates(Customer $issuer): InvoiceTemplate
+    {
+        $paymentTerms = 'Please transfer the total amount within 30 days quoting the invoice number as reference.'
+            . PHP_EOL
+            . 'Thank you for your business.';
+        $paymentDetails = 'Barclays Bank' . PHP_EOL
+            . 'BIC: BUKBGB22' . PHP_EOL
+            . 'IBAN: GB00BUKB00000000000000';
+        $contact = 'Naresh Shahi' . PHP_EOL
+            . 'Email: hello@aariva.co.uk' . PHP_EOL
+            . 'Web: www.aariva.co.uk';
+
+        $default = new InvoiceTemplate();
+        $default->setName(self::INVOICE_TEMPLATE_NAME);
+        $default->setTitle('Invoice');
+        $default->setCustomer($issuer);
+        $default->setRenderer('default');
+        $default->setCalculator('default');
+        $default->setNumberGenerator('default');
+        $default->setVat(self::VAT_RATE);
+        $default->setDueDays(30);
+        $default->setLanguage('en');
+        $default->setPaymentTerms($paymentTerms);
+        $default->setPaymentDetails($paymentDetails);
+        $default->setContact($contact);
+        $default->setVatId('GB000000000');
+        $this->em->persist($default);
+
+        $timesheet = new InvoiceTemplate();
+        $timesheet->setName('Aariva Timesheet HTML');
+        $timesheet->setTitle('Timesheet');
+        $timesheet->setCustomer($issuer);
+        $timesheet->setRenderer('timesheet');
+        $timesheet->setCalculator('default');
+        $timesheet->setNumberGenerator('default');
+        $timesheet->setVat(self::VAT_RATE);
+        $timesheet->setDueDays(14);
+        $timesheet->setLanguage('en');
+        $timesheet->setPaymentTerms($paymentTerms);
+        $timesheet->setPaymentDetails($paymentDetails);
+        $timesheet->setContact($contact);
+        $this->em->persist($timesheet);
+        $this->em->flush();
+
+        return $default;
+    }
+
+    /**
+     * @param array<string, Customer> $customers
+     */
+    private function createSampleInvoices(User $user, array $customers, float $cttcRevenue): int
+    {
+        $tz = new \DateTimeZone(self::TZ);
+        $vat = self::VAT_RATE;
+
+        // Split ~£26k CTTC story across paid / pending / new archive rows (totals include VAT).
+        $cttcNetPaid = round(min(12000.0, max(8000.0, $cttcRevenue * 0.45)), 2);
+        $cttcNetPending = round(min(9000.0, max(6000.0, $cttcRevenue * 0.35)), 2);
+        $cttcNetNew = round(max(2000.0, $cttcRevenue - $cttcNetPaid - $cttcNetPending), 2);
+
+        $defs = [
+            [
+                'customer' => $customers['cttc'],
+                'number' => 'CTTC-2026-001',
+                'filename' => 'CTTC-2026-001.pdf',
+                'status' => Invoice::STATUS_PAID,
+                'net' => $cttcNetPaid,
+                'created' => '2026-07-31 10:00:00',
+                'payment' => '2026-08-18',
+                'dueDays' => 30,
+                'comment' => 'Demo — Actor Portal milestone (paid).',
+            ],
+            [
+                'customer' => $customers['cttc'],
+                'number' => 'CTTC-2026-002',
+                'filename' => 'CTTC-2026-002.pdf',
+                'status' => Invoice::STATUS_PENDING,
+                'net' => $cttcNetPending,
+                'created' => '2026-09-30 10:00:00',
+                'payment' => null,
+                'dueDays' => 30,
+                'comment' => 'Demo — SMS programme progress (awaiting payment).',
+            ],
+            [
+                'customer' => $customers['cttc'],
+                'number' => 'CTTC-2026-003',
+                'filename' => 'CTTC-2026-003.pdf',
+                'status' => Invoice::STATUS_NEW,
+                'net' => $cttcNetNew,
+                'created' => '2026-10-31 09:00:00',
+                'payment' => null,
+                'dueDays' => 30,
+                'comment' => 'Demo — latest CTTC delivery draft.',
+            ],
+            [
+                'customer' => $customers['cttc'],
+                'number' => 'CTTC-2026-000',
+                'filename' => 'CTTC-2026-000.pdf',
+                'status' => Invoice::STATUS_CANCELED,
+                'net' => 1500.0,
+                'created' => '2026-05-15 11:00:00',
+                'payment' => null,
+                'dueDays' => 30,
+                'comment' => 'Demo — canceled draft (wrong period).',
+            ],
+            [
+                'customer' => $customers['aariva'],
+                'number' => 'AAR-2026-001',
+                'filename' => 'AAR-2026-001.pdf',
+                'status' => Invoice::STATUS_PENDING,
+                'net' => 480.0,
+                'created' => '2026-11-01 09:00:00',
+                'payment' => null,
+                'dueDays' => 14,
+                'comment' => 'Demo — internal self-bill at minimal rates.',
+            ],
+        ];
+
+        $dir = $this->fileHelper->getDataDirectory('invoices');
+        $count = 0;
+        $written = [];
+
+        foreach ($defs as $def) {
+            $tax = round($def['net'] * ($vat / 100), 2);
+            $total = round($def['net'] + $tax, 2);
+
+            $invoice = new Invoice();
+            $invoice->setCustomer($def['customer']);
+            $invoice->setUser($user);
+            $invoice->setInvoiceNumber($def['number']);
+            $invoice->setFilename($def['filename']);
+            $invoice->setStatus($def['status']);
+            $invoice->setTotal($total);
+            $invoice->setTax($tax);
+            $invoice->setVat($vat);
+            $invoice->setCurrency('GBP');
+            $invoice->setDueDays($def['dueDays']);
+            $invoice->setComment($def['comment']);
+            $invoice->setCreatedAt(new \DateTime($def['created'], $tz));
+            if ($def['payment'] !== null) {
+                $invoice->setPaymentDate(new \DateTime($def['payment'], $tz));
+            }
+
+            $this->em->persist($invoice);
+            $path = $dir . $def['filename'];
+            $this->fileHelper->saveFile($path, $this->minimalPdf($def['number'], $total));
+            $written[] = $path;
+            ++$count;
+        }
+
+        $this->em->flush();
+        $this->ensureWebWritableInvoicePaths($dir, $written);
+
+        return $count;
+    }
+
+    /**
+     * CLI seed often runs as root inside Docker; Apache serves as www-data.
+     *
+     * @param list<string> $files
+     */
+    private function ensureWebWritableInvoicePaths(string $directory, array $files): void
+    {
+        @chmod($directory, 0775);
+        foreach ($files as $file) {
+            @chmod($file, 0644);
+        }
+
+        if (!\function_exists('posix_getuid') || posix_getuid() !== 0) {
+            return;
+        }
+
+        $www = @posix_getpwnam('www-data');
+        if ($www === false) {
+            return;
+        }
+
+        @chown($directory, $www['uid']);
+        @chgrp($directory, $www['gid']);
+        foreach ($files as $file) {
+            @chown($file, $www['uid']);
+            @chgrp($file, $www['gid']);
+        }
+    }
+
+    private function purgeInvoiceTemplates(): void
+    {
+        foreach (self::INVOICE_TEMPLATE_NAMES as $name) {
+            $template = $this->em->getRepository(InvoiceTemplate::class)->findOneBy(['name' => $name]);
+            if ($template !== null) {
+                // Clear customer default FK before delete
+                $this->em->createQuery(
+                    'UPDATE App\Entity\Customer c SET c.invoiceTemplate = NULL WHERE c.invoiceTemplate = :template'
+                )->setParameter('template', $template)->execute();
+                $this->em->remove($template);
+            }
+        }
+        $this->em->flush();
+    }
+
+    private function purgeInvoiceFiles(): void
+    {
+        $filenames = [
+            'CTTC-2026-000.pdf',
+            'CTTC-2026-001.pdf',
+            'CTTC-2026-002.pdf',
+            'CTTC-2026-003.pdf',
+            'AAR-2026-001.pdf',
+        ];
+        $dir = $this->fileHelper->getDataDirectory('invoices');
+        foreach ($filenames as $filename) {
+            $path = $dir . $filename;
+            if (is_file($path)) {
+                $this->fileHelper->removeFile($path);
+            }
+        }
+    }
+
+    private function minimalPdf(string $invoiceNumber, float $total): string
+    {
+        $label = sprintf('Aariva demo invoice %s — GBP %s', $invoiceNumber, number_format($total, 2));
+        $content = 'BT /F1 12 Tf 72 720 Td (' . str_replace(['\\', '(', ')'], ['\\\\', '\\(', '\\)'], $label) . ') Tj ET';
+        $len = \strlen($content);
+
+        return "%PDF-1.4\n"
+            . "1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n"
+            . "2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n"
+            . "3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources<< /Font<< /F1<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>endobj\n"
+            . "4 0 obj<< /Length $len >>stream\n"
+            . $content . "\n"
+            . "endstream\nendobj\n"
+            . "xref\n0 5\n0000000000 65535 f \n"
+            . "trailer<< /Size 5 /Root 1 0 R >>\n"
+            . "startxref\n0\n%%EOF\n";
     }
 
     /**

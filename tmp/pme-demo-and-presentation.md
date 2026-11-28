@@ -84,7 +84,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 
 ### Part C — Gaps & roadmap (5 min)
 
-10. Flexitime (Aariva Flexitime module — live)  
+10. Flexitime (balance, leave From→To+1 day, approve/reject, month lock — live)  
 11. Matrix PM validation (Aariva)  
 12. Directorate / capacity / DQ dashboards (Aariva layer)  
 13. Ci Anywhere + PIMS+ feeds  
@@ -104,6 +104,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 
 - [ ] Seed WYCA-style customers / projects / BAU / activities / teams / personas  
 - [ ] Aariva Flexitime installed; set contract hours on demo personas; Approval already present  
+- [ ] Confirm Flexi leave form: changing **From** auto-sets **To** to the next day; day count shows in brackets  
 - [ ] One mock Capacity / Project-vs-BAU / Capitalisation dashboard (Power BI or spreadsheet)  
 - [ ] Confirm `/api/doc` works  
 - [ ] Rehearse the honest “what we build” segment  
@@ -140,11 +141,13 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 
 | Gap | Bid answer | Demo tactic |
 | --- | --- | --- |
-| Flexitime | Aariva Flexitime | Live `/en/contract` + Flexi leave |
+| Flexitime | Aariva Flexitime | Live `/en/contract` balance + `/en/flexitime/leave` (see cue below) |
 | Week approval | Approval + Lockdown | Describe submit → approve → lock |
 | PM matrix validation | Aariva plugin | Wireframe slide |
 | Directorate / capacity / DQ | Aariva reporting layer | Mock dashboard |
 | Ci Anywhere / PIMS+ | Aariva scheduled feeds | `/api/doc` + sync sketch |
+
+**Flexi leave cue (Emily → Sophie):** On `/en/flexitime/leave`, change **From** — **To** auto-fills the **next day** and the label shows total days in brackets (e.g. `To (2 days)`). Pick a **Reason** (or Other + remark). Submit → Sophie gets an in-app notification → Approve, or Reject with a reason → Emily can **Edit & resubmit**. Say aloud: annual leave / sickness stay in HR.
 
 ### Act 4 — Close (16–20 min)
 
@@ -160,7 +163,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 | Theme | Q | Status | Demo? |
 | --- | --- | --- | --- |
 | Project + BAU | 2.1 | Core | Yes |
-| Flexitime | 2.2–2.3 | Aariva Flexitime | Yes |
+| Flexitime | 2.2–2.3 | Aariva Flexitime (balance, leave, lock) | Yes — `/contract` + `/flexitime/leave` |
 | Adoption UX | 2.4 | Mostly core | Yes |
 | Approvals | 2.5 | Plugin | Explain / partial |
 | Assigned projects | 2.6 | Core (Teams) | Yes |
@@ -191,6 +194,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 - “Anything we add is a Kimai plugin or a separate reporting service so the core stays upgradeable.”  
 - “Standard reports cover user, team, project and activity. Directorate and capacity views need your hierarchy from Ci Anywhere — that is the reporting layer we build.”  
 - “No per-user licence: cost does not scale with your 10% headcount growth.”  
+- “Flexitime is our module on Kimai’s work contract: live balance, leave that defaults From→next day with a clear day count, manager approve/reject with reason, and month lock — annual leave and sickness stay in your HR system.”  
 
 ---
 
