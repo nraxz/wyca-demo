@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ 'aariva_flexitime.month_pdf'|trans }} — {{ user.displayName }} — {{ month.month|month_name }} {{ month.month|date('Y') }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; font-size: 12px; color: #111; margin: 24px; }
+        h1 { font-size: 18px; margin-bottom: 4px; }
+        h2 { font-size: 14px; margin-top: 0; color: #555; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+        th, td { border: 1px solid #ccc; padding: 4px 6px; text-align: left; }
+        th { background: #f3f3f3; }
+        .num { text-align: right; }
+        .meta { margin-top: 12px; color: #666; }
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+<button class="no-print" onclick="window.print()">{{ 'print'|trans|default('Print') }}</button>
+<h1>{{ 'aariva_flexitime.month_pdf'|trans }}</h1>
+<h2>{{ user.displayName }} — {{ month.month|month_name }} {{ month.month|date('Y') }}</h2>
+<p class="meta">
+    {{ 'aariva_flexitime.generated_at'|trans }}: {{ now|date_time }}
+    {% if month.locked %}
+        — {{ 'aariva_flexitime.locked'|trans }}
+        {% if month.lockedBy %} ({{ month.lockedBy.displayName }}){% endif %}
+    {% endif %}
+</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>{{ 'date'|trans }}</th>
+        <th class="num">{{ 'work_times_should'|trans }}</th>
+        <th class="num">{{ 'work_times_is'|trans }}</th>
+        <th class="num">{{ 'diff'|trans|default('Difference') }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% set sumShould = 0 %}
+    {% set sumIs = 0 %}
+    {% for day in month.days %}
+        {% set wt = day.workingTime %}
+        {% if wt is not null and (wt.expectedTime != 0 or wt.actualTime != 0) %}
+            {% set sumShould = sumShould + wt.expectedTime %}
+            {% set sumIs = sumIs + wt.actualTime %}
+            <tr>
+                <td>{{ day.day|date_short }}</td>
+                <td class="num">{{ wt.expectedTime|duration }}</td>
+                <td class="num">{{ wt.actualTime|duration }}</td>
+                <td class="num">{{ (wt.actualTime - wt.expectedTime)|duration }}</td>
+            </tr>
+        {% endif %}
+    {% endfor %}
+    </tbody>
+    <tfoot>
+    <tr>
+        <th>{{ 'sum.total'|trans }}</th>
+        <th class="num">{{ sumShould|duration }}</th>
+        <th class="num">{{ sumIs|duration }}</th>
+        <th class="num">{{ (sumIs - sumShould)|duration }}</th>
+    </tr>
+    </tfoot>
+</table>
+</body>
+</html>

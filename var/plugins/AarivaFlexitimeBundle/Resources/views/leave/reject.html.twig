@@ -1,0 +1,51 @@
+{% extends 'page_setup.html.twig' %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-md-7 col-lg-5">
+            {% embed '@theme/embeds/card.html.twig' %}
+                {% block box_title %}{{ 'aariva_flexitime.reject_leave'|trans }}{% endblock %}
+                {% block box_body %}
+                    <div class="mb-3">
+                        <div class="datagrid">
+                            <div class="datagrid-item">
+                                <div class="datagrid-title">{{ 'user'|trans }}</div>
+                                <div class="datagrid-content">{{ leave.user.displayName }}</div>
+                            </div>
+                            <div class="datagrid-item">
+                                <div class="datagrid-title">{{ 'begin'|trans }}</div>
+                                <div class="datagrid-content">{{ leave.startDate|date_short }}</div>
+                            </div>
+                            <div class="datagrid-item">
+                                <div class="datagrid-title">{{ 'end'|trans }}</div>
+                                <div class="datagrid-content">{{ leave.endDate|date_short }} ({{ leave.dayCount }} {{ leave.dayCount == 1 ? 'aariva_flexitime.day'|trans : 'aariva_flexitime.days'|trans }})</div>
+                            </div>
+                            <div class="datagrid-item">
+                                <div class="datagrid-title">{{ 'aariva_flexitime.reason'|trans }}</div>
+                                <div class="datagrid-content">
+                                    {% if leave.otherReason %}
+                                        {{ 'aariva_flexitime.reason.other'|trans }}{% if leave.comment %}: {{ leave.comment }}{% endif %}
+                                    {% elseif leave.reason %}
+                                        {{ leave.reasonLabelKey|trans }}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="text-secondary small">{{ 'aariva_flexitime.reject_help'|trans }}</p>
+
+                    {% form_theme form 'form/horizontal.html.twig' %}
+                    {{ form_start(form) }}
+                    {{ form_errors(form) }}
+                    {{ form_row(form.rejectionComment) }}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">{{ 'aariva_flexitime.reject_confirm'|trans }}</button>
+                        <a class="btn btn-outline-secondary" href="{{ path('aariva_flexitime_leave_index') }}">{{ 'action.close'|trans|default('Cancel') }}</a>
+                    </div>
+                    {{ form_end(form) }}
+                {% endblock %}
+            {% endembed %}
+        </div>
+    </div>
+{% endblock %}

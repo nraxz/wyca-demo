@@ -1,0 +1,5 @@
+# bin/console kimai:bundle:aarivaflexitime:install
+table_storage:
+    table_name: 'bundle_migration_aariva_flexitime'
+migrations_paths:
+    'AarivaFlexitimeBundle\Migrations': 'var/plugins/AarivaFlexitimeBundle/Migrations'

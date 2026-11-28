@@ -1,0 +1,32 @@
+{
+    "name": "aariva/flexitime-bundle",
+    "description": "Aariva Flexitime — contracted hours balance, month lock, manual bookings, and flexi leave (Time-Off) for Kimai.",
+    "homepage": "https://aariva.co.uk",
+    "type": "kimai-plugin",
+    "version": "1.0.0",
+    "keywords": [
+        "kimai",
+        "kimai-plugin",
+        "flexitime",
+        "working-hours",
+        "aariva"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Aariva",
+            "homepage": "https://aariva.co.uk"
+        }
+    ],
+    "extra": {
+        "kimai": {
+            "require": 27300,
+            "name": "Aariva Flexitime"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "KimaiPlugin\\AarivaFlexitimeBundle\\": ""
+        }
+    }
+}

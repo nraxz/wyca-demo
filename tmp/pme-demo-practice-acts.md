@@ -30,8 +30,16 @@ Also available: `admin` / password from `.env.docker` (`changeme` by default).
 
 **Shared activities (global):** Project delivery, Governance & reporting, Admin & BAU, Meetings, Training, Stakeholder engagement, …
 
-**Already installed plugins on this instance:** ApprovalBundle, LockdownPerUserBundle  
-**Not installed:** Working Hours (flexitime) — treat as slide/talk in Act 3.
+**Already installed plugins on this instance:** ApprovalBundle, LockdownPerUserBundle, AdvancedReportingBundle  
+**Now installed:** Aariva Flexitime (`AarivaFlexitimeBundle`) — live balance / lock / Time-Off / bookings on Employment contract.
+
+**Flexitime practice users**
+
+| Username | Role | Flexitime actions |
+| --- | --- | --- |
+| `emily.carter` | USER | See balance, request flexi leave |
+| `sophie.bennett` | TEAMLEAD | Approve leave, lock months |
+| `claire.morrison` | SUPER_ADMIN | Manual bookings, unlock months, PDF |
 
 ---
 
@@ -270,12 +278,12 @@ You have **ApprovalBundle** installed.
 
 If submit/approve UI is confusing on first try: still narrate the flow with the URLs open and move on — don’t burn the room on plugin clicks.
 
-### Step 3.2 — Flexitime (NOT installed — talk track)
+### Step 3.2 — Flexitime overview (Aariva Flexitime — live)
 
-**Do this as a 30-second verbal beat** (optionally show a screenshot if you have one):
+Full click-path is below as **Act 3F**. In the main demo, do at least: open `/en/contract`, point at the **Flexitime balance** box, then either request leave (Emily) or show Manual bookings (Claire).
 
 **Say:**  
-> “Flexitime is the Working Hours plugin from Kimai’s store — contracted hours, running balance, flexi leave, monthly lock. We haven’t loaded that plugin in this practice instance. Anything in WYCA’s policy the plugin doesn’t cover, Aariva builds as an add-on. Annual leave and sickness stay in your HR system.”
+> “Flexitime is an Aariva module on Kimai’s work-contract core — contracted hours, running balance, flexi leave with manager approval, monthly lock. Annual leave and sickness stay in your HR system. Anything in WYCA’s policy this doesn’t cover yet, we extend in discovery.”
 
 ### Step 3.3 — Matrix PM validation (Aariva build — talk + sketch)
 
@@ -314,10 +322,177 @@ Project / programme mgr   → validates TIME ON THEIR PROJECT (Aariva plugin)
 **Checkpoint — Act 3 done when you can:**
 
 - [ ] Attempt or complete an approval happy path **or** narrate it cleanly  
-- [ ] Say flexitime = store plugin (not in this practice box)  
+- [ ] Show Aariva Flexitime on /contract (balance + lock) — or complete Act 3F  
 - [ ] Say matrix PM validation = Aariva build  
 - [ ] Say org dashboards = Aariva reporting layer  
 - [ ] Open `/api/doc` once  
+
+---
+
+# Act 3F — Aariva Flexitime step-by-step (practice ~10–12 min)
+
+**Goal:** Configure contract hours (if needed), show running balance, opening-balance booking, flexi leave request + approve, month lock + PDF.  
+**Plugin:** `AarivaFlexitimeBundle` (menu under **Employment contract**).  
+**Out of scope (say aloud):** annual leave and sickness — stay in HR / Ci Anywhere.
+
+### Step F0 — Confirm plugin is installed
+
+```bash
+./install-plugins.sh
+# or
+docker compose --env-file .env.docker exec kimai \
+  php bin/console kimai:bundle:aarivaflexitime:install
+```
+
+Then: **System → Plugins** should list **Aariva Flexitime**.
+
+---
+
+### Step F1 — Set contracted hours (admin / Claire)
+
+Emily needs **Hours per day** on her contract or the balance story is empty.
+
+1. Login `claire.morrison` / `Practice1!`  
+2. Open Emily’s contract:  
+   http://localhost:8001/en/profile/emily.carter/contract  
+3. Set work contract mode to **Hours per day** (or equivalent).  
+4. Enter Mon–Fri contracted time, e.g. **7:24** each day (≈ 37h week). Leave Sat/Sun empty or 0.  
+5. Save.  
+6. Optional: set **Supervisor** on Emily’s profile to `sophie.bennett` so leave approvals route to Sophie.
+
+**Say:**  
+> “Contracted hours come from the work contract — in delivery we’d sync these from Ci Anywhere. The flexitime balance is actual recorded time minus contracted time, plus any manual bookings.”
+
+---
+
+### Step F2 — Show Flexitime balance (Emily or Claire)
+
+1. Login as `emily.carter` / `Practice1!` (or stay as Claire and open Emily’s working times).  
+2. Left menu → **Employment contract** → **Working times**  
+   Direct URL: http://localhost:8001/en/contract  
+   (As Claire viewing Emily: use profile → Working times / contract for that user if available.)  
+3. Find the collapsible **Flexitime balance** box.  
+4. Point at **Running balance** (green = surplus, red = deficit).  
+5. Read the help text: balance = actual − contracted + manual bookings.
+
+**Say:**  
+> “Staff see a live plus/minus. After Act 1 hours, if she worked more than contracted, the balance goes positive — that’s what she can take as flexi leave.”
+
+**Checkpoint F2:**
+
+- [ ] `/en/contract` opens  
+- [ ] Flexitime balance box visible with a duration  
+
+---
+
+### Step F3 — Opening balance / correction (Claire — Manual bookings)
+
+1. Login `claire.morrison` / `Practice1!`  
+2. Left menu → **Employment contract** → **Manual bookings**  
+   URL: http://localhost:8001/en/flexitime/bookings  
+3. If needed, select user **Emily Carter** (`?user=<id>` after pick).  
+4. Add a booking:
+
+| Field | Sample value |
+| --- | --- |
+| Date | First day of this month (or today) |
+| Duration | `+8:00` (credit / opening surplus) — or `-1:00` to demo a debit |
+| Comment | `Opening balance — demo` |
+
+5. Save.  
+6. Re-open `/en/contract` for Emily and show the balance moved, and the booking listed under the balance box.
+
+**Say:**  
+> “Bookings are immutable. Opening balances and corrections are credits or debits with a comment — mistakes are fixed with an opposite booking, not by editing history.”
+
+**Checkpoint F3:**
+
+- [ ] Manual booking created  
+- [ ] Balance / booking list reflects it  
+
+---
+
+### Step F4 — Request flexi leave (Emily) + approve (Sophie)
+
+**As Emily (Window A):**
+
+1. Login `emily.carter` / `Practice1!`  
+2. Left menu → **Employment contract** → **Flexi leave**  
+   URL: http://localhost:8001/en/flexitime/leave  
+3. Under **Request flexi leave**, enter:
+
+| Field | Sample value |
+| --- | --- |
+| Begin (From) | Next Friday (or a day this/next week) |
+| End (To) | Defaults to **next day** after From — label shows total days in brackets, e.g. `To (2 days)`. Change To if needed. |
+| Reason/Remark | Pick a frequent option (e.g. Personal appointment), or **Other** then fill **Please specify** |
+| Please specify | Only if Reason = Other — e.g. `Flexi afternoon — demo` |
+
+4. Submit. Status should show **Requested**.  
+5. Confirm it appears under **My flexi leave**.
+
+**As Sophie (Window B):**
+
+1. Login `sophie.bennett` / `Practice1!`  
+2. Open the same page:  
+   http://localhost:8001/en/flexitime/leave  
+3. Under **Pending approvals**, open Emily’s request.  
+4. **Approve** (confirm dialog), **or** click **Reject** → enter a **Rejection reason** → confirm.  
+5. If rejected: as Emily, open **My flexi leave** → **Edit & resubmit**, change dates/reason, then **Resubmit for approval**. Sophie can approve the new request.
+
+**Say:**  
+> “Flexi leave spends surplus hours and needs the line manager. If they reject, they must give a reason — the staff member can edit and send it back. Annual leave and sickness stay in the HR system.”
+
+**Checkpoint F4:**
+
+- [ ] Emily requested leave  
+- [ ] Sophie sees a **bell notification** for the new request  
+- [ ] Sophie approved **or** rejected with a reason  
+- [ ] Emily gets a bell notification on approve/reject  
+- [ ] If rejected: Emily edited and resubmitted (Sophie notified again)  
+
+---
+
+### Step F5 — Lock month + Month PDF (Sophie / Claire)
+
+1. Login `sophie.bennett` (lock) or `claire.morrison` (lock + unlock).  
+2. Open Working times: http://localhost:8001/en/contract  
+   (View Emily’s month if you are Claire managing her contract.)  
+3. Navigate to the **current month** (or the month you just filled with Act 1 hours).  
+4. From the month actions menu:  
+   - **Lock month** — confirms locking this month (and earlier unlocked months).  
+   - **Month PDF** — opens printable summary in a new tab.  
+5. As Claire only: try **Unlock month** if you locked and need to undo for more practice.
+
+**Say:**  
+> “Once the month is agreed, lock it so casual edits stop. Managers can print or PDF the month summary for the record.”
+
+**Checkpoint F5:**
+
+- [ ] Lock (or narrate lock) on a month  
+- [ ] Month PDF opens  
+
+---
+
+### Flexitime demo URLs (cheat sheet)
+
+| Screen | URL |
+| --- | --- |
+| Working times / balance | http://localhost:8001/en/contract |
+| Emily’s contract settings | http://localhost:8001/en/profile/emily.carter/contract |
+| Flexi leave | http://localhost:8001/en/flexitime/leave |
+| Manual bookings | http://localhost:8001/en/flexitime/bookings |
+
+### Flexitime permissions (if a button is missing)
+
+| Permission | Who (default) | Needed for |
+| --- | --- | --- |
+| `aariva_flexitime` | USER+ | Balance box, Month PDF |
+| `aariva_flexitime_leave` | USER+ | Request leave |
+| `aariva_flexitime_leave_approve` | TEAMLEAD+ | Approve / reject |
+| `aariva_flexitime_approve` | TEAMLEAD+ | Lock month |
+| `aariva_flexitime_booking` | ADMIN+ | Manual bookings |
+| `aariva_flexitime_unlock` | ADMIN+ | Unlock month |
 
 ---
 
@@ -375,8 +550,14 @@ Leave the browser on:
 | 11 | Approval → Excel/CSV | claire | ☐ |
 | 12 | Submit week for approval | emily | ☐ |
 | 13 | Approve week | sophie | ☐ |
-| 14 | Open /api/doc | claire | ☐ |
-| 15 | Speak Act 3 gaps + Act 4 close | — | ☐ |
+| 14 | Contract hours set (Hours per day) | claire → emily | ☐ |
+| 15 | Flexitime balance on /contract | emily/claire | ☐ |
+| 16 | Manual booking (opening balance) | claire | ☐ |
+| 17 | Request flexi leave | emily | ☐ |
+| 18 | Approve flexi leave | sophie | ☐ |
+| 19 | Lock month + Month PDF | sophie/claire | ☐ |
+| 20 | Open /api/doc | claire | ☐ |
+| 21 | Speak Act 3 gaps + Act 4 close | — | ☐ |
 
 ---
 
@@ -404,6 +585,11 @@ Duration format: use whatever the form accepts (`2:00`, `02:00`, or decimal if c
 | Sophie can’t open a report | Switch to `claire.morrison` for that step |
 | Approval menu missing | Open `/en/approval/to_approve` and `/en/approval/week_by_user` directly |
 | Project not in list for Emily | Use only Mass Transit Programme + BAU – Transport |
+| No Flexitime balance box | Install plugin (`./install-plugins.sh`); set Emily to Hours per day on `/en/profile/emily.carter/contract` |
+| Flexi leave / Manual bookings missing in menu | Under **Employment contract**; or open `/en/flexitime/leave` and `/en/flexitime/bookings` |
+| Emily can’t request leave | Needs `aariva_flexitime_leave` (USER+ by default) |
+| Sophie can’t approve leave / lock | Needs TEAMLEAD permissions; use `claire.morrison` for bookings/unlock |
+| Balance always zero | Contract hours not set, or no timesheets / bookings yet — do Act 1 + F1/F3 |
 | App down | `./docker-start.sh` or `docker compose --env-file .env.docker up -d` |
 
 ---
@@ -414,7 +600,7 @@ Duration format: use whatever the form accepts (`2:00`, `02:00`, or decimal if c
 | --- | --- | --- |
 | 1 Capture | 0:00–0:07 | Live clicking |
 | 2 Reports | 0:07–0:12 | Live clicking |
-| 3 Gaps | 0:12–0:16 | Mix live + talk |
-| 4 Close | 0:16–0:20 | Mostly talk |
+| 3 Gaps + Flexitime | 0:12–0:18 | Mix live + talk (use Act 3F if Flexitime is a focus) |
+| 4 Close | 0:18–0:22 | Mostly talk |
 
-Practice each act alone first, then run 1→4 without stopping.
+Practice each act alone first, then run 1→4 without stopping. Rehearse **Act 3F** once end-to-end before the session if Flexitime will be shown live.

@@ -14,8 +14,18 @@ namespace ApprovalBundle\Migrations;
 use App\Doctrine\AbstractMigration;
 use Doctrine\DBAL\Schema\Schema;
 
+/**
+ * Creates the in-app approval notification table.
+ *
+ * Production-safe:
+ * - Skips when the table already exists (partial deploy / re-run)
+ * - Uses explicit MySQL DDL compatible with Kimai's AbstractMigration
+ * - down() avoids addSql(DROP TABLE), which AbstractMigration forbids
+ */
 final class Version20261128150000 extends AbstractMigration
 {
+    private const TABLE = 'kimai2_ext_approval_notification';
+
     public function getDescription(): string
     {
         return 'In-app approval notifications for submitter and teamlead only';
@@ -23,6 +33,21 @@ final class Version20261128150000 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
+        if ($this->tableExists(self::TABLE)) {
+            $this->write(\sprintf('Table %s already exists — skipping create.', self::TABLE));
+            $this->preventEmptyMigrationWarning();
+
+            return;
+        }
+
+        if (!$this->tableExists('kimai2_users')) {
+            $this->abortIf(true, 'Required table kimai2_users is missing.');
+        }
+
+        if (!$this->tableExists('kimai2_ext_approval')) {
+            $this->abortIf(true, 'Required table kimai2_ext_approval is missing. Install ApprovalBundle first.');
+        }
+
         $this->addSql('CREATE TABLE kimai2_ext_approval_notification (
             id INT AUTO_INCREMENT NOT NULL,
             user_id INT NOT NULL,
@@ -44,8 +69,22 @@ final class Version20261128150000 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $this->addSql('ALTER TABLE kimai2_ext_approval_notification DROP FOREIGN KEY FK_APPROVAL_NOTIF_USER');
-        $this->addSql('ALTER TABLE kimai2_ext_approval_notification DROP FOREIGN KEY FK_APPROVAL_NOTIF_APPROVAL');
-        $this->addSql('DROP TABLE kimai2_ext_approval_notification');
+        if (!$this->tableExists(self::TABLE)) {
+            $this->write(\sprintf('Table %s does not exist — skipping drop.', self::TABLE));
+            $this->preventEmptyMigrationWarning();
+
+            return;
+        }
+
+        // AbstractMigration::addSql() rejects DROP TABLE; execute directly.
+        $this->connection->executeStatement('ALTER TABLE kimai2_ext_approval_notification DROP FOREIGN KEY FK_APPROVAL_NOTIF_USER');
+        $this->connection->executeStatement('ALTER TABLE kimai2_ext_approval_notification DROP FOREIGN KEY FK_APPROVAL_NOTIF_APPROVAL');
+        $this->connection->executeStatement('DROP TABLE kimai2_ext_approval_notification');
+        $this->preventEmptyMigrationWarning();
+    }
+
+    private function tableExists(string $table): bool
+    {
+        return $this->connection->createSchemaManager()->tablesExist([$table]);
     }
 }

@@ -1,0 +1,66 @@
+{% embed '@theme/embeds/collapsible.html.twig' with {id: 'aariva_flexitime_balance_box', border: false, item: {options: {bodyExtraClass: 'border-top', open: true}}} %}
+    {% from "macros/status.html.twig" import status_duration %}
+    {% block title %}
+        {{ 'aariva_flexitime.balance'|trans }}
+        &nbsp;
+        {{ status_duration(balance|duration) }}
+    {% endblock %}
+    {% block body %}
+        <div class="datagrid mb-3">
+            <div class="datagrid-item">
+                <div class="datagrid-title">{{ 'aariva_flexitime.running_balance'|trans }}</div>
+                <div class="datagrid-content">
+                    <strong class="{% if balance < 0 %}text-red{% elseif balance > 0 %}text-green{% endif %}">
+                        {{ balance|duration }}
+                    </strong>
+                </div>
+            </div>
+            <div class="datagrid-item">
+                <div class="datagrid-title">{{ 'user'|trans }}</div>
+                <div class="datagrid-content">{{ user.displayName }}</div>
+            </div>
+            <div class="datagrid-item">
+                <div class="datagrid-title">{{ 'year'|trans }}</div>
+                <div class="datagrid-content">{{ year.year|date('Y') }}</div>
+            </div>
+        </div>
+
+        <p class="text-secondary small mb-2">{{ 'aariva_flexitime.balance_help'|trans }}</p>
+
+        {% if is_granted('aariva_flexitime_booking') %}
+            <a class="btn btn-sm btn-primary" href="{{ path('aariva_flexitime_booking_index', {user: user.id}) }}">
+                {{ 'aariva_flexitime.add_booking'|trans }}
+            </a>
+        {% endif %}
+        {% if is_granted('aariva_flexitime_leave') %}
+            <a class="btn btn-sm btn-outline-secondary" href="{{ path('aariva_flexitime_leave_index') }}">
+                {{ 'aariva_flexitime.flexi_leave'|trans }}
+            </a>
+        {% endif %}
+
+        {% if bookings|length > 0 %}
+            <div class="table-responsive mt-3">
+                <table class="table table-vcenter table-hover">
+                    <thead>
+                    <tr>
+                        <th>{{ 'date'|trans }}</th>
+                        <th class="text-end">{{ 'duration'|trans }}</th>
+                        <th>{{ 'comment'|trans }}</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.bookingDate|date_short }}</td>
+                            <td class="text-end {% if booking.duration < 0 %}text-red{% elseif booking.duration > 0 %}text-green{% endif %}">
+                                {{ booking.duration|duration }}
+                            </td>
+                            <td>{{ booking.comment }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    {% endblock %}
+{% endembed %}
