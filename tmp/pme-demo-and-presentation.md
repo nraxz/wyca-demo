@@ -60,8 +60,8 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 ## Three-layer model (own this in every answer)
 
 1. **Kimai core (free OSS)** — timesheets, projects/activities, teams, roles, SSO, API, standard reports/exports, period concepts
-2. **Kimai store plugins (~€550/yr)** — Working Hours (flexi), Audit Trail, Custom Fields, Custom Reports; free: Approval, Lockdown per user, Importer
-3. **Aariva builds** — matrix PM validation; Ci Anywhere + PIMS+ feeds; directorate/capacity/finance/DQ reporting layer; any flexi rules the plugin misses
+2. **Kimai store plugins** — Audit Trail, Custom Fields, Custom Reports (as needed); free: Approval, Lockdown per user, Importer
+3. **Aariva builds** — **Aariva Flexitime** (balance, Time-Off, month lock, bookings); matrix PM validation; Ci Anywhere + PIMS+ feeds; directorate/capacity/finance/DQ reporting; policy gaps
 
 ---
 
@@ -84,7 +84,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 
 ### Part C — Gaps & roadmap (5 min)
 
-10. Flexitime (Working Hours plugin)  
+10. Flexitime (Aariva Flexitime module — live)  
 11. Matrix PM validation (Aariva)  
 12. Directorate / capacity / DQ dashboards (Aariva layer)  
 13. Ci Anywhere + PIMS+ feeds  
@@ -103,7 +103,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 ### Prep checklist
 
 - [ ] Seed WYCA-style customers / projects / BAU / activities / teams / personas  
-- [ ] Optional: install Working Hours + Approval if you will show them live  
+- [ ] Aariva Flexitime installed; set contract hours on demo personas; Approval already present  
 - [ ] One mock Capacity / Project-vs-BAU / Capitalisation dashboard (Power BI or spreadsheet)  
 - [ ] Confirm `/api/doc` works  
 - [ ] Rehearse the honest “what we build” segment  
@@ -140,7 +140,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 
 | Gap | Bid answer | Demo tactic |
 | --- | --- | --- |
-| Flexitime | Working Hours plugin | Live plugin or screenshot |
+| Flexitime | Aariva Flexitime | Live `/en/contract` + Flexi leave |
 | Week approval | Approval + Lockdown | Describe submit → approve → lock |
 | PM matrix validation | Aariva plugin | Wireframe slide |
 | Directorate / capacity / DQ | Aariva reporting layer | Mock dashboard |
@@ -160,7 +160,7 @@ These are the **Aariva reporting layer / Power BI** items in the questionnaire.
 | Theme | Q | Status | Demo? |
 | --- | --- | --- | --- |
 | Project + BAU | 2.1 | Core | Yes |
-| Flexitime | 2.2–2.3 | Plugin | If installed |
+| Flexitime | 2.2–2.3 | Aariva Flexitime | Yes |
 | Adoption UX | 2.4 | Mostly core | Yes |
 | Approvals | 2.5 | Plugin | Explain / partial |
 | Assigned projects | 2.6 | Core (Teams) | Yes |

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="aariva_flexitime">
+    <body>
+      <trans-unit id="af1">
+        <source>aariva_flexitime.balance</source>
+        <target>Flexitime balance</target>
+      </trans-unit>
+      <trans-unit id="af2">
+        <source>aariva_flexitime.running_balance</source>
+        <target>Running balance</target>
+      </trans-unit>
+      <trans-unit id="af3">
+        <source>aariva_flexitime.balance_help</source>
+        <target>Balance is actual hours minus contracted hours, plus manual bookings. Take Time-Off against a positive balance.</target>
+      </trans-unit>
+      <trans-unit id="af4">
+        <source>aariva_flexitime.manual_bookings</source>
+        <target>Manual bookings</target>
+      </trans-unit>
+      <trans-unit id="af5">
+        <source>aariva_flexitime.manual_booking</source>
+        <target>Manual booking</target>
+      </trans-unit>
+      <trans-unit id="af6">
+        <source>aariva_flexitime.add_booking</source>
+        <target>Add manual booking</target>
+      </trans-unit>
+      <trans-unit id="af7">
+        <source>aariva_flexitime.booking_help</source>
+        <target>Bookings are immutable. Use a positive duration to credit the account (e.g. opening balance) or a negative duration to debit it. Correct mistakes with an opposite booking.</target>
+      </trans-unit>
+      <trans-unit id="af8">
+        <source>aariva_flexitime.flexi_leave</source>
+        <target>Flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af9">
+        <source>aariva_flexitime.request_leave</source>
+        <target>Request flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af9b">
+        <source>aariva_flexitime.days</source>
+        <target>days</target>
+      </trans-unit>
+      <trans-unit id="af9b1">
+        <source>aariva_flexitime.day</source>
+        <target>day</target>
+      </trans-unit>
+      <trans-unit id="af9b2">
+        <source>aariva_flexitime.total_days</source>
+        <target>Total</target>
+      </trans-unit>
+      <trans-unit id="af9c">
+        <source>aariva_flexitime.reason</source>
+        <target>Reason/Remark</target>
+      </trans-unit>
+      <trans-unit id="af9d">
+        <source>aariva_flexitime.reason.placeholder</source>
+        <target>Select a reason</target>
+      </trans-unit>
+      <trans-unit id="af9e">
+        <source>aariva_flexitime.reason_other</source>
+        <target>Please specify</target>
+      </trans-unit>
+      <trans-unit id="af9f">
+        <source>aariva_flexitime.reason_other_placeholder</source>
+        <target>Describe the reason</target>
+      </trans-unit>
+      <trans-unit id="af9g0">
+        <source>aariva_flexitime.reason.holiday_vacation</source>
+        <target>Holiday / Vacation</target>
+      </trans-unit>
+      <trans-unit id="af9g">
+        <source>aariva_flexitime.reason.personal_appointment</source>
+        <target>Personal appointment</target>
+      </trans-unit>
+      <trans-unit id="af9h">
+        <source>aariva_flexitime.reason.medical_dental</source>
+        <target>Medical / dental appointment</target>
+      </trans-unit>
+      <trans-unit id="af9i">
+        <source>aariva_flexitime.reason.childcare</source>
+        <target>Childcare</target>
+      </trans-unit>
+      <trans-unit id="af9j">
+        <source>aariva_flexitime.reason.caring</source>
+        <target>Caring responsibilities</target>
+      </trans-unit>
+      <trans-unit id="af9k">
+        <source>aariva_flexitime.reason.home_emergency</source>
+        <target>Home emergency</target>
+      </trans-unit>
+      <trans-unit id="af9l">
+        <source>aariva_flexitime.reason.travel_disruption</source>
+        <target>Travel disruption</target>
+      </trans-unit>
+      <trans-unit id="af9m">
+        <source>aariva_flexitime.reason.flexi_day</source>
+        <target>Flexi day / time off in lieu</target>
+      </trans-unit>
+      <trans-unit id="af9n">
+        <source>aariva_flexitime.reason.training</source>
+        <target>Training / study</target>
+      </trans-unit>
+      <trans-unit id="af9o">
+        <source>aariva_flexitime.reason.other</source>
+        <target>Other</target>
+      </trans-unit>
+      <trans-unit id="af9p">
+        <source>aariva_flexitime.reason.unknown</source>
+        <target>Not specified</target>
+      </trans-unit>
+      <trans-unit id="af10">
+        <source>aariva_flexitime.leave_help</source>
+        <target>Flexi leave (Time-Off) uses surplus hours. Your supervisor must approve the request. Annual leave and sickness stay in your HR system.</target>
+      </trans-unit>
+      <trans-unit id="af11">
+        <source>aariva_flexitime.my_leave</source>
+        <target>My flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af12">
+        <source>aariva_flexitime.pending_approvals</source>
+        <target>Pending approvals</target>
+      </trans-unit>
+      <trans-unit id="af13">
+        <source>aariva_flexitime.leave_requested</source>
+        <target>Flexi leave requested</target>
+      </trans-unit>
+      <trans-unit id="af14">
+        <source>aariva_flexitime.leave_approved</source>
+        <target>Flexi leave approved</target>
+      </trans-unit>
+      <trans-unit id="af15">
+        <source>aariva_flexitime.leave_rejected</source>
+        <target>Flexi leave rejected. The requester can edit and submit again.</target>
+      </trans-unit>
+      <trans-unit id="af15b">
+        <source>aariva_flexitime.reject_leave</source>
+        <target>Reject flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af15c">
+        <source>aariva_flexitime.reject_help</source>
+        <target>Please explain why this request is rejected. The requester will see your reason and can change the request, then submit it again.</target>
+      </trans-unit>
+      <trans-unit id="af15d">
+        <source>aariva_flexitime.reject_confirm</source>
+        <target>Reject request</target>
+      </trans-unit>
+      <trans-unit id="af15e">
+        <source>aariva_flexitime.rejection_reason</source>
+        <target>Rejection reason</target>
+      </trans-unit>
+      <trans-unit id="af15f">
+        <source>aariva_flexitime.rejection_reason_placeholder</source>
+        <target>e.g. Please choose a different day / insufficient flexi balance / clarify the reason</target>
+      </trans-unit>
+      <trans-unit id="af15g">
+        <source>aariva_flexitime.edit_leave</source>
+        <target>Edit and resubmit flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af15h">
+        <source>aariva_flexitime.edit_leave_help</source>
+        <target>Update the dates or reason below, then resubmit for approval.</target>
+      </trans-unit>
+      <trans-unit id="af15i">
+        <source>aariva_flexitime.edit_resubmit</source>
+        <target>Edit &amp; resubmit</target>
+      </trans-unit>
+      <trans-unit id="af15j">
+        <source>aariva_flexitime.resubmit</source>
+        <target>Resubmit for approval</target>
+      </trans-unit>
+      <trans-unit id="af15k">
+        <source>aariva_flexitime.leave_resubmitted</source>
+        <target>Flexi leave updated and submitted again for approval</target>
+      </trans-unit>
+      <trans-unit id="af15l">
+        <source>aariva_flexitime.leave_edit_not_allowed</source>
+        <target>Only rejected requests can be edited and resubmitted</target>
+      </trans-unit>
+      <trans-unit id="af40">
+        <source>aariva_flexitime.notification.submitted</source>
+        <target>requested flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af41">
+        <source>aariva_flexitime.notification.resubmitted</source>
+        <target>resubmitted flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af42">
+        <source>aariva_flexitime.notification.approved</source>
+        <target>approved your flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af43">
+        <source>aariva_flexitime.notification.rejected</source>
+        <target>rejected your flexi leave</target>
+      </trans-unit>
+      <trans-unit id="af16">
+        <source>aariva_flexitime.lock_month</source>
+        <target>Lock month</target>
+      </trans-unit>
+      <trans-unit id="af17">
+        <source>aariva_flexitime.unlock_month</source>
+        <target>Unlock month</target>
+      </trans-unit>
+      <trans-unit id="af18">
+        <source>aariva_flexitime.confirm_lock</source>
+        <target>Lock this month and all earlier unlocked months?</target>
+      </trans-unit>
+      <trans-unit id="af19">
+        <source>aariva_flexitime.confirm_unlock</source>
+        <target>Unlock this month and all later locked months?</target>
+      </trans-unit>
+      <trans-unit id="af20">
+        <source>aariva_flexitime.locked</source>
+        <target>Month locked</target>
+      </trans-unit>
+      <trans-unit id="af21">
+        <source>aariva_flexitime.unlocked</source>
+        <target>Month unlocked</target>
+      </trans-unit>
+      <trans-unit id="af22">
+        <source>aariva_flexitime.already_locked</source>
+        <target>Month is already locked</target>
+      </trans-unit>
+      <trans-unit id="af23">
+        <source>aariva_flexitime.month_pdf</source>
+        <target>Month PDF</target>
+      </trans-unit>
+      <trans-unit id="af24">
+        <source>aariva_flexitime.generated_at</source>
+        <target>Generated</target>
+      </trans-unit>
+      <trans-unit id="af25">
+        <source>aariva_flexitime.confirm_approve_leave</source>
+        <target>Approve flexi leave for %name% from %start% to %end% (%days%)?</target>
+      </trans-unit>
+      <trans-unit id="af26">
+        <source>aariva_flexitime.confirm_reject_leave</source>
+        <target>Reject flexi leave for %name% from %start% to %end% (%days%)? The requester will need to submit again if still needed.</target>
+      </trans-unit>
+      <trans-unit id="af25b">
+        <source>aariva_flexitime.confirm_approve_leave_simple</source>
+        <target>Are you sure you want to approve this flexi leave request?</target>
+      </trans-unit>
+      <trans-unit id="af26b">
+        <source>aariva_flexitime.confirm_reject_leave_simple</source>
+        <target>Are you sure you want to reject this flexi leave request?</target>
+      </trans-unit>
+      <trans-unit id="af18b">
+        <source>aariva_flexitime.confirm_lock_friendly</source>
+        <target>Lock this month? Earlier unlocked months for this person will also be locked.</target>
+      </trans-unit>
+      <trans-unit id="af19b">
+        <source>aariva_flexitime.confirm_unlock_friendly</source>
+        <target>Unlock this month? Later locked months for this person will also be unlocked.</target>
+      </trans-unit>
+      <trans-unit id="af27">
+        <source>aariva_flexitime.status.new</source>
+        <target>New</target>
+      </trans-unit>
+      <trans-unit id="af28">
+        <source>aariva_flexitime.status.requested</source>
+        <target>Requested</target>
+      </trans-unit>
+      <trans-unit id="af29">
+        <source>aariva_flexitime.status.approved</source>
+        <target>Approved</target>
+      </trans-unit>
+      <trans-unit id="af30">
+        <source>aariva_flexitime.status.rejected</source>
+        <target>Rejected</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

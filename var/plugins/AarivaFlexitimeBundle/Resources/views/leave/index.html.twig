@@ -1,0 +1,392 @@
+{% extends 'page_setup.html.twig' %}
+{% import "macros/widgets.html.twig" as widgets %}
+
+{% block main %}
+    <div class="row">
+        <div class="col-md-5">
+            {% embed '@theme/embeds/card.html.twig' %}
+                {% block box_title %}
+                    {% if editing|default(false) %}
+                        {{ 'aariva_flexitime.edit_leave'|trans }}
+                    {% else %}
+                        {{ 'aariva_flexitime.request_leave'|trans }}
+                    {% endif %}
+                {% endblock %}
+                {% block box_body %}
+                    {% if editing|default(false) and editing_leave is defined and editing_leave is not null and editing_leave.rejectionComment %}
+                        <div class="alert alert-warning">
+                            <strong>{{ 'aariva_flexitime.rejection_reason'|trans }}:</strong>
+                            {{ editing_leave.rejectionComment }}
+                            <div class="small mt-1">{{ 'aariva_flexitime.edit_leave_help'|trans }}</div>
+                        </div>
+                    {% endif %}
+                    {% form_theme form 'form/horizontal.html.twig' %}
+                    {{ form_start(form, {
+                        'attr': {
+                            'id': 'aariva-flexitime-leave-form',
+                            'data-other-reason': 'other',
+                            'data-day-label': 'aariva_flexitime.day'|trans,
+                            'data-days-label': 'aariva_flexitime.days'|trans
+                        }
+                    }) }}
+                    {{ form_errors(form) }}
+                    {{ form_row(form.startDate) }}
+                    {{ form_row(form.endDate) }}
+                    <p id="aariva-flexitime-day-count" class="text-secondary small mb-3" aria-live="polite"></p>
+                    {{ form_row(form.reason) }}
+                    {{ form_row(form.comment) }}
+                    <p class="text-secondary small">{{ 'aariva_flexitime.leave_help'|trans }}</p>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            {% if editing|default(false) %}
+                                {{ 'aariva_flexitime.resubmit'|trans }}
+                            {% else %}
+                                {{ 'action.save'|trans }}
+                            {% endif %}
+                        </button>
+                        {% if editing|default(false) %}
+                            <a class="btn btn-outline-secondary" href="{{ path('aariva_flexitime_leave_index') }}">{{ 'action.close'|trans|default('Cancel') }}</a>
+                        {% endif %}
+                    </div>
+                    {{ form_end(form) }}
+                {% endblock %}
+            {% endembed %}
+        </div>
+        <div class="col-md-7">
+            {% if pending is defined and pending|length > 0 %}
+                {% embed '@theme/embeds/card.html.twig' with {fullsize: true} %}
+                    {% block box_title %}{{ 'aariva_flexitime.pending_approvals'|trans }}{% endblock %}
+                    {% block box_body_class %}p-0{% endblock %}
+                    {% block box_body %}
+                        <div class="table-responsive">
+                            <table class="table table-vcenter table-hover">
+                                <thead>
+                                <tr>
+                                    <th>{{ 'user'|trans }}</th>
+                                    <th>{{ 'begin'|trans }}</th>
+                                    <th>{{ 'end'|trans }}</th>
+                                    <th>{{ 'aariva_flexitime.days'|trans }}</th>
+                                    <th>{{ 'aariva_flexitime.reason'|trans }}</th>
+                                    <th class="actions"></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for leave in pending %}
+                                    <tr>
+                                        <td>{{ leave.user.displayName }}</td>
+                                        <td>{{ leave.startDate|date_short }}</td>
+                                        <td>{{ leave.endDate|date_short }}</td>
+                                        <td>{{ leave.dayCount }}</td>
+                                        <td>
+                                            {% if leave.otherReason %}
+                                                {{ 'aariva_flexitime.reason.other'|trans }}{% if leave.comment %}: {{ leave.comment }}{% endif %}
+                                            {% elseif leave.reason %}
+                                                {{ leave.reasonLabelKey|trans }}
+                                            {% endif %}
+                                        </td>
+                                        <td class="actions text-nowrap">
+                                            {% set leave_days = leave.dayCount == 1
+                                                ? ('1 ' ~ ('aariva_flexitime.day'|trans))
+                                                : (leave.dayCount ~ ' ' ~ ('aariva_flexitime.days'|trans)) %}
+                                            {% set approve_question = 'aariva_flexitime.confirm_approve_leave'|trans({
+                                                '%name%': leave.user.displayName,
+                                                '%start%': leave.startDate|date_short,
+                                                '%end%': leave.endDate|date_short,
+                                                '%days%': leave_days
+                                            }) %}
+                                            <a class="btn btn-sm btn-success confirmation-link" href="{{ path('aariva_flexitime_leave_approve', {id: leave.id}) }}" data-question="{{ approve_question }}">{{ 'approve'|trans|default('Approve') }}</a>
+                                            <a class="btn btn-sm btn-outline-danger" href="{{ path('aariva_flexitime_leave_reject', {id: leave.id}) }}">{{ 'reject'|trans|default('Reject') }}</a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% endblock %}
+                {% endembed %}
+            {% endif %}
+
+            {% embed '@theme/embeds/card.html.twig' with {fullsize: true} %}
+                {% block box_title %}{{ 'aariva_flexitime.my_leave'|trans }}{% endblock %}
+                {% block box_body_class %}p-0{% endblock %}
+                {% block box_body %}
+                    <div class="table-responsive">
+                        <table class="table table-vcenter table-hover">
+                            <thead>
+                            <tr>
+                                <th>{{ 'begin'|trans }}</th>
+                                <th>{{ 'end'|trans }}</th>
+                                <th>{{ 'aariva_flexitime.days'|trans }}</th>
+                                <th>{{ 'aariva_flexitime.reason'|trans }}</th>
+                                <th>{{ 'status'|trans }}</th>
+                                <th class="actions"></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for leave in leaves %}
+                                <tr>
+                                    <td>{{ leave.startDate|date_short }}</td>
+                                    <td>{{ leave.endDate|date_short }}</td>
+                                    <td>{{ leave.dayCount }}</td>
+                                    <td>
+                                        {% if leave.otherReason %}
+                                            {{ 'aariva_flexitime.reason.other'|trans }}{% if leave.comment %}: {{ leave.comment }}{% endif %}
+                                        {% elseif leave.reason %}
+                                            {{ leave.reasonLabelKey|trans }}
+                                        {% endif %}
+                                        {% if leave.rejected and leave.rejectionComment %}
+                                            <div class="text-danger small mt-1">
+                                                <strong>{{ 'aariva_flexitime.rejection_reason'|trans }}:</strong>
+                                                {{ leave.rejectionComment }}
+                                            </div>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ ('aariva_flexitime.status.' ~ leave.status)|trans }}</td>
+                                    <td class="actions text-nowrap">
+                                        {% if leave.canBeEditedByRequester %}
+                                            <a class="btn btn-sm btn-outline-primary" href="{{ path('aariva_flexitime_leave_edit', {id: leave.id}) }}">{{ 'aariva_flexitime.edit_resubmit'|trans }}</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="6">{{ 'empty'|trans|default('No entries yet.') }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endblock %}
+            {% endembed %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        (function () {
+            const form = document.getElementById('aariva-flexitime-leave-form');
+            if (!form) {
+                return;
+            }
+
+            const startInput = form.querySelector('.aariva-flexitime-leave-start');
+            const endInput = form.querySelector('.aariva-flexitime-leave-end');
+            const dayCountEl = document.getElementById('aariva-flexitime-day-count');
+            const reasonInput = form.querySelector('.aariva-flexitime-leave-reason');
+            const otherRow = form.querySelector('.aariva-flexitime-leave-reason-other-row');
+            const otherInput = form.querySelector('.aariva-flexitime-leave-reason-other');
+            const otherValue = form.getAttribute('data-other-reason') || 'other';
+            const dayLabel = form.getAttribute('data-day-label') || 'day';
+            const daysLabel = form.getAttribute('data-days-label') || 'days';
+
+            function toggleOtherReason() {
+                if (!reasonInput || !otherRow) {
+                    return;
+                }
+                const isOther = reasonInput.value === otherValue;
+                otherRow.classList.toggle('d-none', !isOther);
+                if (otherInput) {
+                    otherInput.required = isOther;
+                    if (!isOther) {
+                        otherInput.value = '';
+                    }
+                }
+            }
+
+            if (reasonInput) {
+                reasonInput.addEventListener('change', toggleOtherReason);
+                form.addEventListener('change', function (event) {
+                    if (event.target && event.target.classList && event.target.classList.contains('aariva-flexitime-leave-reason')) {
+                        toggleOtherReason();
+                    }
+                });
+                toggleOtherReason();
+            }
+
+            // Prefer name selectors — class attrs can be missed depending on form theme.
+            const startField = form.querySelector('[name$="[startDate]"]') || startInput;
+            const endField = form.querySelector('[name$="[endDate]"]') || endInput;
+            if (!startField || !endField) {
+                return;
+            }
+
+            const format = startField.getAttribute('data-format') || endField.getAttribute('data-format') || 'YYYY-MM-DD';
+            const isEditing = {{ editing|default(false) ? 'true' : 'false' }};
+
+            function getDateUtils() {
+                try {
+                    return window.kimai ? window.kimai.getPlugin('date') : null;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function pad(value) {
+                return String(value).padStart(2, '0');
+            }
+
+            function parseDate(value) {
+                if (!value) {
+                    return null;
+                }
+                const dateUtils = getDateUtils();
+                if (dateUtils) {
+                    const luxon = dateUtils.fromFormat(value.trim(), format);
+                    if (luxon && luxon.isValid) {
+                        return luxon.toJSDate();
+                    }
+                }
+                // Fallback when Kimai date utils are not ready yet
+                const parts = value.trim().split(/[./\-\s]+/).filter(Boolean);
+                if (parts.length !== 3 || !parts.every(function (p) { return /^\d+$/.test(p); })) {
+                    return null;
+                }
+                let year, month, day;
+                if (parts[0].length === 4) {
+                    year = Number(parts[0]); month = Number(parts[1]); day = Number(parts[2]);
+                } else if (parts[2].length === 4) {
+                    if (/^D/i.test(format) || Number(parts[0]) > 12) {
+                        day = Number(parts[0]); month = Number(parts[1]); year = Number(parts[2]);
+                    } else if (/^M/i.test(format)) {
+                        month = Number(parts[0]); day = Number(parts[1]); year = Number(parts[2]);
+                    } else {
+                        day = Number(parts[0]); month = Number(parts[1]); year = Number(parts[2]);
+                    }
+                } else {
+                    return null;
+                }
+                const date = new Date(year, month - 1, day);
+                if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+                    return null;
+                }
+                return date;
+            }
+
+            function formatDate(date) {
+                const dateUtils = getDateUtils();
+                if (dateUtils) {
+                    return dateUtils.format(format, date);
+                }
+                return format
+                    .replace(/YYYY|yyyy/g, String(date.getFullYear()))
+                    .replace(/MM/g, pad(date.getMonth() + 1))
+                    .replace(/DD|dd/g, pad(date.getDate()))
+                    .replace(/\bD\b/g, String(date.getDate()))
+                    .replace(/\bd\b/g, String(date.getDate()))
+                    .replace(/\bM\b/g, String(date.getMonth() + 1));
+            }
+
+            function findEndLabel() {
+                if (endField.id) {
+                    const byFor = document.querySelector('label[for="' + endField.id + '"]');
+                    if (byFor) {
+                        return byFor;
+                    }
+                }
+                const row = endField.closest('.form-group, .mb-3, .row, .col');
+                return row ? row.querySelector('label') : null;
+            }
+
+            function dayCountText(days) {
+                const unit = days === 1 ? dayLabel : daysLabel;
+                return '(' + days + ' ' + unit + ')';
+            }
+
+            function updateDayCountBracket() {
+                const start = parseDate(startField.value);
+                const end = parseDate(endField.value);
+                let text = '';
+                if (start && end && end >= start) {
+                    const days = Math.round((end - start) / 86400000) + 1;
+                    text = dayCountText(days);
+                }
+
+                if (dayCountEl) {
+                    dayCountEl.textContent = text ? ('{{ 'aariva_flexitime.total_days'|trans }} ' + text) : '';
+                }
+
+                const label = findEndLabel();
+                if (label) {
+                    if (!label.getAttribute('data-base-label')) {
+                        label.setAttribute('data-base-label', label.textContent.replace(/\s*\([^)]*\)\s*$/, '').trim());
+                    }
+                    const base = label.getAttribute('data-base-label');
+                    label.textContent = text ? (base + ' ' + text) : base;
+                }
+            }
+
+            /**
+             * Write a date into a Kimai Litepicker field the same way KimaiDateNowForm does:
+             * set value, then fire change + keyup so autoRefresh picks it up.
+             */
+            function writePickerDate(input, date) {
+                input.value = formatDate(date);
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                input.dispatchEvent(new Event('keyup', { bubbles: true }));
+            }
+
+            function setEndToNextDay() {
+                const start = parseDate(startField.value);
+                if (!start) {
+                    updateDayCountBracket();
+                    return;
+                }
+                const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+                writePickerDate(endField, end);
+                updateDayCountBracket();
+            }
+
+            function bindDateSync() {
+                let lastStartValue = startField.value;
+                let syncing = false;
+
+                function onStartChanged() {
+                    if (syncing) {
+                        return;
+                    }
+                    if (startField.value === lastStartValue) {
+                        return;
+                    }
+                    lastStartValue = startField.value;
+                    syncing = true;
+                    try {
+                        setEndToNextDay();
+                    } finally {
+                        syncing = false;
+                    }
+                }
+
+                startField.addEventListener('change', onStartChanged);
+                endField.addEventListener('change', updateDayCountBracket);
+
+                // Litepicker only fires change after a calendar click (Kimai preselect hack).
+                // Poll so typed/pasted/programmatic From changes still update To.
+                const startWatcher = window.setInterval(function () {
+                    if (startField.value !== lastStartValue) {
+                        onStartChanged();
+                    }
+                }, 200);
+                form.addEventListener('submit', function () {
+                    window.clearInterval(startWatcher);
+                });
+
+                // New request: ensure To is From+1. Editing: keep stored To until From changes.
+                if (!isEditing) {
+                    if (parseDate(startField.value)) {
+                        lastStartValue = startField.value;
+                        setEndToNextDay();
+                    }
+                }
+                updateDayCountBracket();
+            }
+
+            if (window.kimai) {
+                bindDateSync();
+            } else {
+                document.addEventListener('kimai.initialized', bindDateSync, { once: true });
+            }
+        })();
+    </script>
+{% endblock %}

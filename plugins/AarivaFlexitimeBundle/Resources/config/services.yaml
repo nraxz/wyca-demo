@@ -1,0 +1,16 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+
+    KimaiPlugin\AarivaFlexitimeBundle\:
+        resource: '../../*'
+        exclude:
+            - '../../Entity/'
+            - '../../Migrations/'
+            - '../../Resources/'
+
+    KimaiPlugin\AarivaFlexitimeBundle\Controller\:
+        resource: '../../Controller'
+        tags: ['controller.service_arguments']

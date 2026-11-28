@@ -10,4 +10,4 @@
 table_storage:
     table_name: 'bundle_migration_approval'
 migrations_paths:
-    'ApprovalBundle\Migrations': '/opt/kimai/var/plugins/ApprovalBundle/Migrations'
+    'ApprovalBundle\Migrations': 'var/plugins/ApprovalBundle/Migrations'
