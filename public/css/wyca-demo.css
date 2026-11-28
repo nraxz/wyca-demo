@@ -93,3 +93,85 @@ a { color: #0B3D91; }
 .powered-by-aariva--footer .powered-by-aariva__link {
   gap: 0.15rem;
 }
+
+/* Shared admin / list polish */
+.page-wrapper .page-header {
+  border-bottom: 1px solid rgba(11, 61, 145, 0.08);
+  padding-bottom: 0.75rem;
+}
+.page-wrapper .page-header .page-title {
+  color: #0B3D91;
+  font-weight: 700;
+}
+.card.card-table,
+.card:has(.dataTable),
+.page-body .card {
+  border-color: rgba(11, 61, 145, 0.08);
+  box-shadow: 0 1px 2px rgba(11, 61, 145, 0.04);
+}
+.card.card-table .card-header,
+.page-body .card > .card-header {
+  border-top: 3px solid #00857C;
+  background: linear-gradient(180deg, rgba(0, 133, 124, 0.04), transparent);
+}
+.dataTable thead th,
+.table thead th {
+  color: #0B3D91;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-bottom-color: rgba(11, 61, 145, 0.12) !important;
+  white-space: nowrap;
+}
+.dataTable tbody tr:hover > *,
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(0, 133, 124, 0.04);
+}
+.badge.bg-primary {
+  background-color: #0B3D91 !important;
+}
+.badge.bg-success {
+  background-color: #00857C !important;
+}
+.badge.bg-warning {
+  background-color: #c47a12 !important;
+  color: #fff !important;
+}
+.badge.bg-danger {
+  background-color: #9b1c3a !important;
+}
+.avatar {
+  font-weight: 700;
+}
+
+/* Dashboard first impression */
+.demo-dashboard-intro {
+  border-left: 4px solid #0B3D91;
+  background: linear-gradient(90deg, rgba(11, 61, 145, 0.06), rgba(0, 133, 124, 0.04));
+}
+.demo-dashboard-intro .alert-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0B3D91;
+}
+.dashboard .card {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.dashboard .card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 61, 145, 0.08);
+}
+.dashboard .card .card-header {
+  border-top: 3px solid #00857C;
+}
+
+/* Activity admin views */
+.activity-detail-comment {
+  border-bottom: 1px solid rgba(11, 61, 145, 0.08);
+  background: rgba(0, 133, 124, 0.03);
+}
+#activity_details_box .table th {
+  width: 12rem;
+  color: #0B3D91;
+}

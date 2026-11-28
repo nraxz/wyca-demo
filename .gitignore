@@ -36,6 +36,7 @@
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
 /.env
+/.env.docker
 /public/bundles/
 /vendor/
 ###< symfony/framework-bundle ###
@@ -64,3 +65,6 @@ yarn-error.log
 # Local WYCA bid materials (not for remote)
 /wyca-docs/
 /wyca-presentation/
+
+# Local-only backup / scratch during repo migration
+/.preserve-backup/

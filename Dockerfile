@@ -260,6 +260,7 @@ RUN ln -snf /usr/share/zoneinfo/${TIMEZONE} /etc/localtime && echo ${TIMEZONE} >
 # copy startup script & DB checking script
 COPY .docker/dbtest.php /dbtest.php
 COPY .docker/entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
 
 ENV DATABASE_URL="mysql://kimai:kimai@127.0.0.1:3306/kimai?charset=utf8mb4&serverVersion=8.3"
 # APP_SECRET is intentionally not set here. The entrypoint resolves it (user-provided
@@ -302,6 +303,7 @@ RUN \
     chown -R www-data:www-data /opt/kimai /usr/local/etc/php/php.ini && \
     mkdir -p /opt/kimai/var/log && chmod 777 /opt/kimai/var/log && \
     sed "s/128M/-1/g" /usr/local/etc/php/php.ini-development > /opt/kimai/php-cli.ini && \
+    chmod +x /opt/kimai/bin/console && \
     sed -i "s/env php/env -S php -c \/opt\/kimai\/php-cli.ini/g" /opt/kimai/bin/console && \
     /opt/kimai/bin/console kimai:version | awk '{print $2}' > /opt/kimai/version.txt && \
     rm -rf /opt/kimai/var/cache/*
@@ -333,6 +335,7 @@ RUN \
     mkdir -p /opt/kimai/var/log && chmod 777 /opt/kimai/var/log && \
     sed "s/128M/-1/g" /usr/local/etc/php/php.ini-development > /opt/kimai/php-cli.ini && \
     chown -R www-data:www-data /opt/kimai /usr/local/etc/php/php.ini && \
+    chmod +x /opt/kimai/bin/console && \
     /opt/kimai/bin/console kimai:version | awk '{print $2}' > /opt/kimai/version.txt && \
     rm -rf /opt/kimai/var/cache/*
 ENV APP_ENV=prod

@@ -86,13 +86,13 @@ final class ProjectController extends AbstractController
         $table->setReloadEvents('kimai.projectUpdate kimai.projectDelete kimai.projectTeamUpdate');
 
         $table->addColumn('name', ['class' => 'alwaysVisible']);
-        $table->addColumn('customer', ['class' => 'd-none']);
+        $table->addColumn('customer', ['class' => '']);
         $table->addColumn('comment', ['class' => 'd-none', 'title' => 'description']);
         $table->addColumn('number', ['class' => 'd-none w-min', 'title' => 'project_number']);
         $table->addColumn('orderNumber', ['class' => 'd-none']);
         $table->addColumn('orderDate', ['class' => 'd-none']);
-        $table->addColumn('project_start', ['class' => 'd-none']);
-        $table->addColumn('project_end', ['class' => 'd-none']);
+        $table->addColumn('project_start', ['class' => '']);
+        $table->addColumn('project_end', ['class' => '']);
         $table->addColumn('lockedUntil', ['class' => 'd-none', 'title' => 'project_locked_until']);
 
         foreach ($metaColumns as $metaColumn) {
@@ -109,7 +109,7 @@ final class ProjectController extends AbstractController
 
         $table->addColumn('billable', ['class' => 'd-none text-center w-min', 'orderBy' => false]);
         $table->addColumn('team', ['class' => 'text-center w-min', 'orderBy' => false]);
-        $table->addColumn('visible', ['class' => 'd-none text-center w-min']);
+        $table->addColumn('visible', ['class' => 'text-center w-min']);
         $table->addColumn('actions', ['class' => 'actions']);
 
         $page = $this->createPageSetup();

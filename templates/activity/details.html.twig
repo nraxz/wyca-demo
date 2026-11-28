@@ -23,27 +23,34 @@
         {% endblock %}
         {% block box_body %}
             {% if activity.comment is not empty %}
-                <div class="comment p-3">
+                <div class="comment p-3 activity-detail-comment">
                     {{ activity.comment|comment2html(true) }}
                 </div>
             {% endif %}
             <table class="table table-hover dataTable">
-                {% if not activity.visible %}
-                    <tr class="{{ widgets.class_activity_row(activity, now) }}">
-                        <th>{{ 'visible'|trans }}</th>
-                        <td colspan="3">
-                            {{ widgets.label_boolean(activity.visible) }}
-                        </td>
-                    </tr>
-                {% endif %}
-                {% if not activity.billable %}
-                    <tr>
-                        <th>{{ 'billable'|trans }}</th>
-                        <td colspan="3">
-                            {{ widgets.label_boolean(activity.billable) }}
-                        </td>
-                    </tr>
-                {% endif %}
+                <tr class="{{ widgets.class_activity_row(activity, now) }}">
+                    <th>{{ 'visible'|trans }}</th>
+                    <td colspan="3">
+                        {{ widgets.label_boolean(activity.visible) }}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{{ 'billable'|trans }}</th>
+                    <td colspan="3">
+                        {{ widgets.label_boolean(activity.billable) }}
+                    </td>
+                </tr>
+                <tr>
+                    <th>{{ 'activity.scope'|trans }}</th>
+                    <td colspan="3">
+                        {% if activity.global %}
+                            {{ widgets.label('activity.scope_global'|trans, 'success') }}
+                            <span class="text-secondary ms-2">{{ 'activity.scope_global_help'|trans }}</span>
+                        {% else %}
+                            {{ widgets.label('activity.scope_project'|trans, 'primary') }}
+                        {% endif %}
+                    </td>
+                </tr>
                 {% if not activity.global %}
                     <tr {{ widgets.customer_row_attr(activity.project.customer, now) }}>
                         <th>{{ 'customer'|trans }}</th>

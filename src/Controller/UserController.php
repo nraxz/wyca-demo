@@ -73,12 +73,12 @@ final class UserController extends AbstractController
         $table->addColumn('avatar', ['class' => 'alwaysVisible w-avatar', 'title' => null, 'orderBy' => false]);
         //$table->addColumn('user', ['class' => 'alwaysVisible', 'orderBy' => 'user']);
         $table->addColumn('username', ['class' => 'alwaysVisible']);
-        $table->addColumn('alias', ['class' => 'd-none']);
+        $table->addColumn('alias', ['class' => '']);
         $table->addColumn('account_number', ['class' => 'd-none']);
-        $table->addColumn('title', ['class' => 'd-none']);
+        $table->addColumn('title', ['class' => '']);
         $table->addColumn('email', ['class' => 'd-none', 'orderBy' => false]);
         $table->addColumn('lastLogin', ['class' => 'd-none', 'orderBy' => false]);
-        $table->addColumn('roles', ['class' => 'd-none', 'orderBy' => false]);
+        $table->addColumn('roles', ['class' => '', 'orderBy' => false]);
         $table->addColumn('system_account', ['class' => 'd-none', 'orderBy' => 'systemAccount']);
 
         foreach ($event->getPreferences() as $userPreference) {
@@ -86,7 +86,7 @@ final class UserController extends AbstractController
         }
 
         $table->addColumn('team', ['class' => 'text-center w-min', 'orderBy' => false]);
-        $table->addColumn('active', ['class' => 'd-none w-min', 'orderBy' => false]);
+        $table->addColumn('active', ['class' => 'w-min', 'orderBy' => false]);
         $table->addColumn('actions', ['class' => 'actions']);
 
         $page = new PageSetup('users');

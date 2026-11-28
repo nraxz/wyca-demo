@@ -107,32 +107,32 @@ final class DashboardService
     {
         $event = new DashboardEvent($user);
 
-        // default widgets
-        $dashboard = [
-            'PaginatedWorkingTimeChart',
-            //'UserAmountToday',
-            //'UserAmountWeek',
-            //'UserAmountMonth',
-            //'UserAmountYear',
-            //'UserTeams',
-            //'UserTeamProjects',
-            'DurationToday',
-            'DurationWeek',
-            'DurationMonth',
-            'DurationYear',
-            //'ActiveUsersToday',
-            //'ActiveUsersWeek',
-            //'ActiveUsersMonth',
-            //'ActiveUsersYear',
-            //'AmountToday',
-            //'AmountWeek',
-            //'AmountMonth',
-            //'AmountYear',
-            //'TotalsUser',
-            //'TotalsCustomer',
-            //'TotalsProject',
-            //'TotalsActivity',
-        ];
+        // WYCA demo defaults: richer first impression for admins, personal focus for staff
+        if ($this->security->isGranted('view_user')) {
+            $dashboard = [
+                'TotalsUser',
+                'TotalsProject',
+                'TotalsActivity',
+                'activeUsersWeek',
+                'PaginatedWorkingTimeChart',
+                'DurationToday',
+                'DurationWeek',
+                'DurationMonth',
+                'DurationYear',
+                'UserTeams',
+                'UserTeamProjects',
+            ];
+        } else {
+            $dashboard = [
+                'PaginatedWorkingTimeChart',
+                'userDurationToday',
+                'userDurationWeek',
+                'userDurationMonth',
+                'userDurationYear',
+                'UserTeams',
+                'UserTeamProjects',
+            ];
+        }
 
         foreach ($dashboard as $widgetName) {
             $event->addWidget($widgetName);

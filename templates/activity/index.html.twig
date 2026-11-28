@@ -17,9 +17,17 @@
                     {{ widgets.label_customer(entry.project.customer) }}
                 </small>
             {% endif %}
+        {% else %}
+            {{ widgets.label('activity.scope_global'|trans, 'success') }}
+            <br>
+            <small class="text-secondary">{{ 'activity.scope_global_help'|trans }}</small>
         {% endif %}
     {% elseif column == 'comment' %}
-        {{ entry.comment|comment1line }}
+        {% if entry.comment is not empty %}
+            {{ entry.comment|comment1line }}
+        {% else %}
+            <span class="text-secondary">&ndash;</span>
+        {% endif %}
     {% elseif column == 'number' %}
         {{ entry.number }}
     {% elseif column == 'budget' %}
