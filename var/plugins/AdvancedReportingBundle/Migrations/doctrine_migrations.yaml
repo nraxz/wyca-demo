@@ -1,0 +1,9 @@
+# Generate a new migration with:
+# bin/console doctrine:migrations:diff --em=default --configuration=var/plugins/AdvancedReportingBundle/Migrations/doctrine_migrations.yaml
+#
+# Execute migrations with:
+# bin/console kimai:bundle:advancedreporting:install
+table_storage:
+    table_name: 'bundle_migration_aariva_reporting'
+migrations_paths:
+    'AdvancedReportingBundle\Migrations': 'var/plugins/AdvancedReportingBundle/Migrations'

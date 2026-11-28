@@ -1,0 +1,44 @@
+{% extends '@AdvancedReporting/reporting/layout.html.twig' %}
+{% import '@AdvancedReporting/reporting/macros.html.twig' as aariva %}
+
+{% block report %}
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ 'advanced_reporting.finance_capitalisation'|trans }}</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover card-table">
+                <thead>
+                <tr>
+                    <th>{{ 'project'|trans }}</th>
+                    <th>{{ 'customer'|trans }}</th>
+                    <th>{{ 'advanced_reporting.meta.capitalisable'|trans }}</th>
+                    <th>{{ 'advanced_reporting.meta.cost_centre'|trans }}</th>
+                    <th class="text-end">{{ aariva.hours_label('duration'|trans)|raw }}</th>
+                    {% if show_rates %}
+                        <th class="text-end">{{ 'rate'|trans }}</th>
+                        <th class="text-end">{{ 'internalRate'|trans }}</th>
+                    {% endif %}
+                </tr>
+                </thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.project }}</td>
+                        <td>{{ row.customer }}</td>
+                        <td>{% if row.capitalisable %}{{ 'yes'|trans }}{% else %}{{ 'no'|trans }}{% endif %}</td>
+                        <td>{{ row.costCentre }}</td>
+                        <td class="text-end">{{ row.duration|duration(true) }}</td>
+                        {% if show_rates %}
+                            <td class="text-end">{{ row.rate|money }}</td>
+                            <td class="text-end">{{ row.internalRate|money }}</td>
+                        {% endif %}
+                    </tr>
+                {% else %}
+                    <tr><td colspan="{% if show_rates %}7{% else %}5{% endif %}" class="text-center text-muted">{{ 'empty'|trans }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

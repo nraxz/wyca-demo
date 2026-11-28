@@ -1,0 +1,22 @@
+<table>
+    <thead>
+    <tr>
+        <th>Work type</th>
+        <th>Project</th>
+        <th>Customer</th>
+        <th>Duration (hours)</th>
+        <th>Rate</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.workType }}</td>
+            <td>{{ row.project }}</td>
+            <td>{{ row.customer }}</td>
+            <td>{{ row.duration|duration(true) }}</td>
+            <td>{{ row.rate }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,107 @@
+{% extends '@Approval/layout.html.twig' %}
+{% import "macros/widgets.html.twig" as widgets %}
+
+{% block report %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h3 class="mb-1">{{ 'notification.history_title'|trans }}</h3>
+            <div class="text-secondary">
+                {{ 'notification.history_for'|trans({ '%name%': view_user.displayName }) }}
+                · {{ unread_count }} {{ 'notification.unread'|trans }}
+                / {{ total_count }} {{ 'notification.total'|trans }}
+            </div>
+        </div>
+        <div class="btn-list">
+            {% if unread_count > 0 %}
+                <a class="btn btn-outline-primary"
+                   href="{{ path('approval_notification_mark_all_read', can_view_others and view_user.id != current_user.id ? { user: view_user.id } : {}) }}">
+                    {{ 'notification.mark_all_read'|trans }}
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="get" action="{{ path('approval_notification_history') }}" class="row g-2 align-items-end mb-3">
+        {% if can_view_others %}
+            <div class="col-md-4">
+                <label class="form-label" for="notification-user">{{ 'label.user'|trans }}</label>
+                <select class="form-select" id="notification-user" name="user" onchange="this.form.submit()">
+                    {% for u in users %}
+                        <option value="{{ u.id }}" {% if u.id == view_user.id %}selected{% endif %}>
+                            {{ u.displayName }} ({{ u.userIdentifier }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+        {% endif %}
+        <div class="col-md-3">
+            <label class="form-label" for="notification-status">{{ 'notification.filter_status'|trans }}</label>
+            <select class="form-select" id="notification-status" name="status" onchange="this.form.submit()">
+                <option value="all" {% if filter_status == 'all' %}selected{% endif %}>{{ 'notification.filter_all'|trans }}</option>
+                <option value="unread" {% if filter_status == 'unread' %}selected{% endif %}>{{ 'notification.unread'|trans }}</option>
+                <option value="read" {% if filter_status == 'read' %}selected{% endif %}>{{ 'notification.read'|trans }}</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label" for="notification-type">{{ 'notification.filter_type'|trans }}</label>
+            <select class="form-select" id="notification-type" name="type" onchange="this.form.submit()">
+                <option value="all" {% if filter_type == 'all' %}selected{% endif %}>{{ 'notification.filter_all'|trans }}</option>
+                <option value="submitted" {% if filter_type == 'submitted' %}selected{% endif %}>{{ 'notification.type_submitted'|trans }}</option>
+                <option value="approved" {% if filter_type == 'approved' %}selected{% endif %}>{{ 'notification.type_approved'|trans }}</option>
+                <option value="denied" {% if filter_type == 'denied' %}selected{% endif %}>{{ 'notification.type_denied'|trans }}</option>
+            </select>
+        </div>
+    </form>
+
+    {% if notifications is empty %}
+        {{ widgets.callout('info', 'notification.empty'|trans) }}
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-vcenter table-hover">
+                <thead>
+                <tr>
+                    <th>{{ 'notification.col_when'|trans }}</th>
+                    <th>{{ 'notification.col_type'|trans }}</th>
+                    <th>{{ 'notification.col_message'|trans }}</th>
+                    <th>{{ 'notification.col_status'|trans }}</th>
+                    <th class="w-1"></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for n in notifications %}
+                    <tr class="{% if not n.read %}table-active{% endif %}">
+                        <td class="text-nowrap">
+                            {{ n.createdAt|date_time }}
+                        </td>
+                        <td>
+                            {% if n.type == 'approved' %}
+                                <span class="badge bg-success-lt">{{ 'notification.type_approved'|trans }}</span>
+                            {% elseif n.type == 'denied' %}
+                                <span class="badge bg-danger-lt">{{ 'notification.type_denied'|trans }}</span>
+                            {% else %}
+                                <span class="badge bg-warning-lt">{{ 'notification.type_submitted'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ n.message }}</td>
+                        <td>
+                            {% if n.read %}
+                                <span class="text-secondary">{{ 'notification.read'|trans }}</span>
+                                {% if n.readAt %}
+                                    <div class="small text-secondary">{{ n.readAt|date_time }}</div>
+                                {% endif %}
+                            {% else %}
+                                <span class="badge bg-blue">{{ 'notification.unread'|trans }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn btn-sm btn-default" href="{{ path('approval_notification_open', { id: n.id }) }}">
+                                {{ 'notification.open'|trans }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en" target-language="en" datatype="plaintext" original="messages.en.xlf">
+    <body>
+      <trans-unit id="reporting.advanced">
+        <source>reporting.advanced</source>
+        <target>Advanced Reporting</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.capacity_demand">
+        <source>advanced_reporting.capacity_demand</source>
+        <target>Capacity and Demand</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.activity_breakdown">
+        <source>advanced_reporting.activity_breakdown</source>
+        <target>Activity Breakdown</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.project_bau">
+        <source>advanced_reporting.project_bau</source>
+        <target>Project vs BAU</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.finance_capitalisation">
+        <source>advanced_reporting.finance_capitalisation</source>
+        <target>Finance and Capitalisation</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.adoption_dq">
+        <source>advanced_reporting.adoption_dq</source>
+        <target>Adoption and Data Quality</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.filter.all_directorates">
+        <source>advanced_reporting.filter.all_directorates</source>
+        <target>All directorates</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.filter.all_members">
+        <source>advanced_reporting.filter.all_members</source>
+        <target>All team members</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.unit.hours">
+        <source>advanced_reporting.unit.hours</source>
+        <target>hours</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.group">
+        <source>advanced_reporting.column.group</source>
+        <target>Directorate / team</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.capacity">
+        <source>advanced_reporting.column.capacity</source>
+        <target>Capacity</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.recorded">
+        <source>advanced_reporting.column.recorded</source>
+        <target>Recorded</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.planned">
+        <source>advanced_reporting.column.planned</source>
+        <target>Planned</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.demand">
+        <source>advanced_reporting.column.demand</source>
+        <target>Demand</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.utilisation">
+        <source>advanced_reporting.column.utilisation</source>
+        <target>Utilisation</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.gap">
+        <source>advanced_reporting.column.gap</source>
+        <target>Gap</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.column.work_type">
+        <source>advanced_reporting.column.work_type</source>
+        <target>Work type</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.meta.work_type">
+        <source>advanced_reporting.meta.work_type</source>
+        <target>Work type (Project / BAU)</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.meta.capitalisable">
+        <source>advanced_reporting.meta.capitalisable</source>
+        <target>Capitalisable</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.meta.cost_centre">
+        <source>advanced_reporting.meta.cost_centre</source>
+        <target>Cost centre</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.meta.pims_code">
+        <source>advanced_reporting.meta.pims_code</source>
+        <target>PIMS code</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.work_type.project">
+        <source>advanced_reporting.work_type.project</source>
+        <target>Project</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.work_type.bau">
+        <source>advanced_reporting.work_type.bau</source>
+        <target>BAU</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.completion_rate">
+        <source>advanced_reporting.dq.completion_rate</source>
+        <target>Completion rate</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.users">
+        <source>advanced_reporting.dq.users</source>
+        <target>Users in scope</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.zero_time">
+        <source>advanced_reporting.dq.zero_time</source>
+        <target>Users with zero time</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.missing_meta">
+        <source>advanced_reporting.dq.missing_meta</source>
+        <target>Projects missing work type</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.expected_days">
+        <source>advanced_reporting.dq.expected_days</source>
+        <target>Expected days</target>
+      </trans-unit>
+      <trans-unit id="advanced_reporting.dq.recorded_days">
+        <source>advanced_reporting.dq.recorded_days</source>
+        <target>Recorded days</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -28,7 +28,7 @@
 /var/log/*
 /var/sessions/*
 /var/packages/*
-/var/plugins*
+#/var/plugins*
 
 ###> symfony/framework-bundle ###
 /.env.local

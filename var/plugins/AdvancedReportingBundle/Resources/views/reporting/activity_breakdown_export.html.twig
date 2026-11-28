@@ -1,0 +1,18 @@
+<table>
+    <thead>
+    <tr>
+        <th>Activity</th>
+        <th>Duration (hours)</th>
+        <th>Projects</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.activity }}</td>
+            <td>{{ row.duration|duration(true) }}</td>
+            <td>{{ row.projects }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

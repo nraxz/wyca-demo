@@ -55,6 +55,14 @@ And if you don't want to host Kimai, you can use the [Cloud version](https://www
 - [Plugins](https://www.kimai.org/store/) — paid and free plugin marketplace
 - [Developer documentation](https://www.kimai.org/documentation/developers.html) — how to create a plugin
 
+Drop plugin folders into `./plugins/`, then install any that are not yet set up:
+
+```bash
+./install-plugins.sh
+```
+
+This copies missing plugins into `var/plugins/`, runs each plugin installer, and refreshes the cache (uses the Docker `kimai` service when it is running). Re-run installers with `./install-plugins.sh --force`.
+
 ## Roadmap and releases
 
 You can see a rough development [roadmap](https://roadmap.kimai.org/roadmap), which is open for changes and input from the community, your [ideas](https://roadmap.kimai.org/) are welcome.

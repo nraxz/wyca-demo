@@ -1,0 +1,71 @@
+{% extends '@AdvancedReporting/reporting/layout.html.twig' %}
+{% import '@AdvancedReporting/reporting/macros.html.twig' as aariva %}
+
+{% block report %}
+    <div class="row row-cards mb-3">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">{{ 'advanced_reporting.dq.completion_rate'|trans }}</div>
+                    <div class="h1 mb-0">{% if summary.completionRate is not null %}{{ summary.completionRate }}%{% else %}—{% endif %}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">{{ 'advanced_reporting.dq.users'|trans }}</div>
+                    <div class="h1 mb-0">{{ summary.users }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">{{ 'advanced_reporting.dq.zero_time'|trans }}</div>
+                    <div class="h1 mb-0">{{ summary.zeroTimeUsers }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="subheader">{{ 'advanced_reporting.dq.missing_meta'|trans }}</div>
+                    <div class="h1 mb-0">{{ summary.missingMetaProjects }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ 'advanced_reporting.adoption_dq'|trans }}</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover card-table">
+                <thead>
+                <tr>
+                    <th>{{ 'user'|trans }}</th>
+                    <th class="text-end">{{ 'advanced_reporting.dq.expected_days'|trans }}</th>
+                    <th class="text-end">{{ 'advanced_reporting.dq.recorded_days'|trans }}</th>
+                    <th class="text-end">{{ aariva.hours_label('duration'|trans)|raw }}</th>
+                    <th class="text-end">{{ 'advanced_reporting.dq.completion_rate'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.user }}</td>
+                        <td class="text-end">{{ row.expectedDays }}</td>
+                        <td class="text-end">{{ row.recordedDays }}</td>
+                        <td class="text-end">{{ row.duration|duration(true) }}</td>
+                        <td class="text-end">{% if row.completionRate is not null %}{{ row.completionRate }}%{% else %}—{% endif %}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="5" class="text-center text-muted">{{ 'empty'|trans }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

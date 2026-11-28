@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+{% import "macros/widgets.html.twig" as widgets %}
+
+{% block page_actions %}
+    {% set event = actions(app.user, 'reporting', 'report') %}
+    {{ widgets.page_actions(event.actions) }}
+{% endblock %}
+
+{% block main %}
+    {% set advanced_ids = [
+        'aariva_capacity_demand',
+        'aariva_activity_breakdown',
+        'aariva_project_bau',
+        'aariva_finance_capitalisation',
+        'aariva_adoption_dq'
+    ] %}
+    {% set standard_reports = reports|filter(r => r.id not in advanced_ids) %}
+    {% set advanced_reports = reports|filter(r => r.id in advanced_ids) %}
+
+    <div class="row row-deck row-cards">
+        {% for report in standard_reports %}
+            <div class="col-md-6 col-lg-4 col-xxl-3">
+                <a class="card card-link" href="{{ path(report.route) }}">
+                    <div class="card-body d-flex align-items-center">
+                        <div class="row">
+                            <div class="col-auto">
+                                <span class="avatar"><i class="icon {{ report.reportIcon|icon(false, report.reportIcon) }}" style="color: {{ null|colorize(report.reportIcon) }}"></i></span>
+                            </div>
+                            <div class="col p-2">{{ report.label|trans({}, report.translationDomain) }}</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if advanced_reports is not empty %}
+        <h3 id="advanced-reporting" class="mt-4 mb-3">{{ 'reporting.advanced'|trans }}</h3>
+        <div class="row row-deck row-cards">
+            {% for report in advanced_reports %}
+                <div class="col-md-6 col-lg-4 col-xxl-3">
+                    <a class="card card-link" href="{{ path(report.route) }}">
+                        <div class="card-body d-flex align-items-center">
+                            <div class="row">
+                                <div class="col-auto">
+                                    <span class="avatar"><i class="icon {{ report.reportIcon|icon(false, report.reportIcon) }}" style="color: {{ null|colorize(report.reportIcon) }}"></i></span>
+                                </div>
+                                <div class="col p-2">{{ report.label|trans({}, report.translationDomain) }}</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

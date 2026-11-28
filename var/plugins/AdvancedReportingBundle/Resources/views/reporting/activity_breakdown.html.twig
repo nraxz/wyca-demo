@@ -1,0 +1,32 @@
+{% extends '@AdvancedReporting/reporting/layout.html.twig' %}
+{% import '@AdvancedReporting/reporting/macros.html.twig' as aariva %}
+
+{% block report %}
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">{{ 'advanced_reporting.activity_breakdown'|trans }}</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover card-table">
+                <thead>
+                <tr>
+                    <th>{{ 'activity'|trans }}</th>
+                    <th class="text-end">{{ aariva.hours_label('duration'|trans)|raw }}</th>
+                    <th class="text-end">{{ 'project'|trans }}</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td>{{ row.activity }}</td>
+                        <td class="text-end">{{ row.duration|duration(true) }}</td>
+                        <td class="text-end">{{ row.projects }}</td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="3" class="text-center text-muted">{{ 'empty'|trans }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}
