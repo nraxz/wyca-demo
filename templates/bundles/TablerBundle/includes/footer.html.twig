@@ -1,0 +1,24 @@
+{% if config('theme.show_about') %}
+<div class="row text-center align-items-center flex-row powered-by-aariva powered-by-aariva--footer">
+    <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+        <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+            <span class="text-secondary">{{ constant('App\\Constants::SOFTWARE') }}</span>
+            <span class="text-secondary d-none d-sm-inline">·</span>
+            <a href="{{ constant('App\\Constants::HOMEPAGE') }}" target="_blank" rel="noopener" class="powered-by-aariva__link" title="Powered by Aariva">
+                <span class="powered-by-aariva__label powered-by-aariva__label--inline">Powered by</span>
+                <img src="{{ asset('images/aariva-logo.svg') }}" alt="Aariva" class="powered-by-aariva__logo powered-by-aariva__logo--footer">
+            </a>
+            <span class="text-secondary d-none d-sm-inline">·</span>
+            <span class="text-secondary small">
+                Based on
+                <a href="{{ constant('App\\Constants::UPSTREAM') }}" target="_blank" rel="noopener" class="link-secondary">Kimai</a>
+                (AGPL licence)
+            </span>
+            <span class="text-secondary d-none d-sm-inline">·</span>
+            <a class="link-secondary" href="{{ path('about') }}">
+                {{ 'about.title'|trans }}
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}

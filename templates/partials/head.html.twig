@@ -1,0 +1,16 @@
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<meta name="robots" content="noindex,nofollow">
+<link id="favicon" rel="icon" type="image/svg+xml" href="{{ asset('images/wyca-demo-favicon.svg') }}">
+<link rel="apple-touch-icon" href="{{ asset('images/wyca-demo-favicon.svg') }}">
+<link rel="manifest" href="{{ asset('manifest.json') }}">
+<meta name="apple-mobile-web-app-title" content="{{ constant('App\\Constants::SOFTWARE') }}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="{{ constant('App\\Constants::SOFTWARE') }}">
+<meta name="description" content="{{ constant('App\\Constants::SOFTWARE') }}, {{ constant('App\\Constants::TAGLINE') }}">
+<meta name="theme-color" content="#0B3D91">
+<link rel="stylesheet" href="{{ asset('css/wyca-demo.css') }}">
+{% if tabler_bundle.isThemeAuto() %}
+    <script>if (window.matchMedia) { document.documentElement.setAttribute('data-bs-theme', (window.matchMedia("(prefers-color-scheme: dark)").matches) ? 'dark': 'light'); }</script>
+{% endif %}

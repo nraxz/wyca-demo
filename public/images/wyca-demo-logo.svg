@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-label="WYCA Time Recording">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B3D91"/>
+      <stop offset="100%" stop-color="#00857C"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="8" width="56" height="56" rx="12" fill="url(#g)"/>
+  <path d="M14 36h28M28 22v28" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="28" cy="36" r="8" fill="none" stroke="#A8E6DF" stroke-width="3"/>
+  <text x="72" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="700" fill="#0B3D91">WYCA</text>
+  <text x="72" y="56" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#00857C">Time Recording</text>
+</svg>

@@ -1,0 +1,228 @@
+{% extends '@theme/security/login.html.twig' %}
+
+{% block logo_login %}{% include 'partials/logo_login.html.twig' %}{% endblock %}
+{% block title %}{{- constant('App\\Constants::SOFTWARE') }}, {{ constant('App\\Constants::TAGLINE') -}}{% endblock %}
+{% block login_box_msg %}{{ constant('App\\Constants::SOFTWARE') }}{% endblock %}
+
+{% block container_classes %}container container-tight py-4 login-demo-container{% endblock %}
+
+{% set demo_password = 'WycaDemo1!' %}
+{% set demo_users = [
+    { username: 'claire.morrison', name: 'Claire Morrison', title: 'Head of Digital & Data', role: 'ROLE_SUPER_ADMIN' },
+    { username: 'james.whitfield', name: 'James Whitfield', title: 'Finance Business Partner', role: 'ROLE_ADMIN' },
+    { username: 'sophie.bennett', name: 'Sophie Bennett', title: 'Transport Programmes Lead', role: 'ROLE_TEAMLEAD' },
+    { username: 'oliver.hughes', name: 'Oliver Hughes', title: 'Economic Growth Lead', role: 'ROLE_TEAMLEAD' },
+    { username: 'emily.carter', name: 'Emily Carter', title: 'Transport Officer', role: 'ROLE_USER' },
+    { username: 'daniel.price', name: 'Daniel Price', title: 'Transport Analyst', role: 'ROLE_USER' },
+    { username: 'hannah.collins', name: 'Hannah Collins', title: 'Economic Growth Officer', role: 'ROLE_USER' },
+    { username: 'thomas.wright', name: 'Thomas Wright', title: 'Policy Officer', role: 'ROLE_USER' },
+    { username: 'charlotte.evans', name: 'Charlotte Evans', title: 'Corporate Services Officer', role: 'ROLE_USER' },
+    { username: 'benjamin.scott', name: 'Benjamin Scott', title: 'Place & Housing Officer', role: 'ROLE_USER' },
+    { username: 'am.aariva', name: 'Priya Sharma', title: 'Aariva Account Manager', role: 'ROLE_ADMIN' },
+] %}
+
+{% block container_before %}
+    <div class="container container-tight login-demo-container pt-4 pb-0">
+        <div class="alert alert-warning demo-disclaimer mb-0" role="status">
+            <div class="d-flex">
+                <div class="me-3">
+                    <i class="fas fa-flask fa-lg"></i>
+                </div>
+                <div>
+                    <h3 class="alert-title mb-1">Demonstration only</h3>
+                    <p class="mb-2">
+                        This installation is provided for demo purposes only.
+                        None of the users, organisations, projects or timesheet data are real —
+                        they were generated solely to demonstrate the system.
+                    </p>
+                    <button type="button" class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#demoAccountsModal">
+                        <i class="fas fa-users me-1"></i>
+                        View demo accounts &amp; passwords
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block container_after %}
+    <div class="modal fade" id="demoAccountsModal" tabindex="-1" aria-labelledby="demoAccountsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="demoAccountsModalLabel">Demo accounts</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-secondary mb-3">
+                        All accounts below are fictional and share the password
+                        <code class="user-select-all">{{ demo_password }}</code>.
+                        Click <strong>Use</strong> to fill the login form.
+                    </p>
+                    <div class="table-responsive">
+                        <table class="table table-vcenter table-striped demo-accounts-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                    <th>Role</th>
+                                    <th>Title</th>
+                                    <th class="w-1"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for account in demo_users %}
+                                    <tr>
+                                        <td>{{ account.name }}</td>
+                                        <td><code class="user-select-all">{{ account.username }}</code></td>
+                                        <td><code class="user-select-all">{{ demo_password }}</code></td>
+                                        <td>{{ account.role|trans }}</td>
+                                        <td>{{ account.title }}</td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-primary demo-use-account"
+                                                data-username="{{ account.username }}"
+                                                data-password="{{ demo_password }}"
+                                                data-bs-dismiss="modal"
+                                            >
+                                                Use
+                                            </button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <p class="text-secondary small mb-0 me-auto">
+                        Generated for system demonstration only — not real people or production data.
+                    </p>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="powered-by-aariva mt-5 mb-2">
+        <p class="powered-by-aariva__label mb-2">Powered by</p>
+        <a href="{{ constant('App\\Constants::HOMEPAGE') }}" target="_blank" rel="noopener" class="powered-by-aariva__link" title="Aariva">
+            <img src="{{ asset('images/aariva-logo.svg') }}" alt="Aariva" class="powered-by-aariva__logo">
+        </a>
+        <p class="powered-by-aariva__credit text-secondary mb-0 mt-3">
+            Based on <a href="{{ constant('App\\Constants::UPSTREAM') }}" target="_blank" rel="noopener" class="link-secondary">Kimai</a> (AGPL licence)
+        </p>
+    </div>
+{% endblock %}
+{% block head %}
+    {% include 'partials/head.html.twig' %}
+    {% set event = trigger(constant('App\\Event\\ThemeEvent::HTML_HEAD')) %}
+    {{ event.content|raw }}
+{% endblock %}
+
+{% block stylesheets %}
+    {% if tabler_bundle.isRightToLeft() %}
+        {{ encore_entry_link_tags('app-rtl') }}
+    {% else %}
+        {{ encore_entry_link_tags('app') }}
+    {% endif %}
+    {% set event = trigger(constant('App\\Event\\ThemeEvent::STYLESHEET')) %}
+    {{ event.content|raw }}
+{% endblock %}
+
+{% block javascripts %}
+    {{ encore_entry_script_tags('app') }}
+    {% set event = trigger(constant('App\\Event\\ThemeEvent::JAVASCRIPT')) %}
+    <script>
+        let profile = localStorage.getItem('kimai_profile');
+        if (profile === null) {
+            {#
+                screen.width = real screen width
+                screen.availWidth = screen minus e.g. OS elements
+                window.screen.width * window.devicePixelRatio = screen resolution is not relevant
+                window.innerWidth = browser screen width minus browser elements (doesn’t include scroll bars and borders)
+                window.visualViewport.width = window.innerWidth - border(?) => only a couple of pixels smaller
+
+                See https://getbootstrap.com/docs/5.0/layout/breakpoints/ for the min width, as of v5 this is 576px
+            #}
+            profile = '{{ constant('\\App\\Utils\\ProfileManager::PROFILE_DESKTOP') }}'
+            const size = window.visualViewport !== undefined ? window.visualViewport.width : window.innerWidth;
+            if (size < 576) {
+                profile = '{{ constant('\\App\\Utils\\ProfileManager::PROFILE_MOBILE') }}';
+            }
+            localStorage.setItem('kimai_profile', profile);
+        }
+        document.cookie = "{{ constant('\\App\\Utils\\ProfileManager::COOKIE_PROFILE') }}="+profile+"; path=/; expires=; SameSite=Strict; Secure";
+    </script>
+    {{ event.content|raw }}
+    <script>
+        document.querySelectorAll('.demo-use-account').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const username = document.getElementById('username');
+                const password = document.getElementById('password');
+                if (username) {
+                    username.value = button.getAttribute('data-username') || '';
+                }
+                if (password) {
+                    password.value = button.getAttribute('data-password') || '';
+                    password.focus();
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+{% block login_social_auth %}
+    {% if saml_config.isActivated() %}
+        {% if config('loginFormActive') %}
+            <div class="hr-text">{{ 'or'|trans({}, 'TablerBundle') }}</div>
+        {% endif %}
+        <div class="card-body">
+            <div class="row">
+                {% if not config('loginFormActive') %}
+                    <h2 class="card-title text-center mb-4">{{ block('login_box_msg') }}</h2>
+                {% endif %}
+                <div class="col text-center">
+                    <a href="{{ path('saml_login') }}" id="social-login-button" tabindex="50" class="btn btn-white w-50">
+                        {% set provider = saml_config.getProvider() %}
+                        {% if provider is not null %}
+                            {% if 'fa-' in provider %}
+                                <i class="icon {{ provider }} text-{{ provider|replace({'fas ': '', 'far ': '', 'fab ': ''}) }}"></i>
+                            {% else %}
+                                <i class="icon fab fa-{{ provider }} text-{{ provider }}"></i>
+                            {% endif %}
+                        {% endif %}
+                        {{ saml_config.getTitle()|trans }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+{% endblock %}
+
+{% block login_box %}
+    {% if config('loginFormActive') or is_granted('IS_AUTHENTICATED_2FA_IN_PROGRESS') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block login_form %}
+    {% if config('loginFormActive') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block password_forgotten %}
+    {% if config('passwordResetActive') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block registration %}
+    {% if config('selfRegistrationActive') %}
+        {{ parent() }}
+    {% endif %}
+{% endblock %}
+
+{% block remember_me %}{% endblock %}

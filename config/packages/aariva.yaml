@@ -1,0 +1,10 @@
+# WYCA demo branding (separate install from Aariva Punch)
+kimai:
+    theme:
+        branding:
+            logo: '/images/wyca-logo.jpg'
+            company: 'WYCA Time Recording'
+
+tabler:
+    options:
+        logo_url: '/images/wyca-logo.jpg'

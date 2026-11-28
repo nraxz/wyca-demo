@@ -1,0 +1,95 @@
+/* WYCA demo skin accents (public-sector navy / teal) */
+:root {
+  --tblr-primary: #0B3D91;
+  --tblr-primary-rgb: 11, 61, 145;
+  --kimai-wyca-accent: #00857C;
+}
+.navbar-brand-image,
+.navbar .navbar-brand {
+  max-height: 2.4rem;
+}
+.navbar-brand-image img,
+.navbar .navbar-brand img {
+  max-height: 2.4rem;
+  width: auto;
+  border-radius: 0.35rem;
+}
+.wyca-login-logo {
+  display: block;
+  margin: 0 auto;
+  max-width: 120px;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.btn-primary,
+.page-item.active .page-link {
+  background-color: #0B3D91;
+  border-color: #0B3D91;
+}
+.btn-primary:hover {
+  background-color: #082e6e;
+  border-color: #082e6e;
+}
+a { color: #0B3D91; }
+.page-link { color: #0B3D91; }
+.login-page .login-card {
+  border-top: 4px solid #00857C;
+}
+.login-page .login-demo-container {
+  max-width: 42rem;
+}
+.login-page .demo-disclaimer {
+  border-left: 4px solid #00857C;
+  text-align: left;
+}
+.login-page .demo-disclaimer .alert-title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.login-page .demo-accounts-table code {
+  white-space: nowrap;
+}
+
+/* Aariva powered-by credit */
+.powered-by-aariva {
+  text-align: center;
+}
+.powered-by-aariva__label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6c7a91;
+}
+.powered-by-aariva__label--inline {
+  margin-right: 0.55rem;
+  letter-spacing: 0.1em;
+}
+.powered-by-aariva__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.powered-by-aariva__link:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+.powered-by-aariva__logo {
+  display: block;
+  width: min(220px, 70vw);
+  height: auto;
+}
+.powered-by-aariva__logo--footer {
+  width: auto;
+  height: 1.85rem;
+}
+.powered-by-aariva__credit {
+  font-size: 0.8125rem;
+}
+.powered-by-aariva--footer .powered-by-aariva__link {
+  gap: 0.15rem;
+}
