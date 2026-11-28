@@ -130,7 +130,7 @@ Fine-grained permissions are defined in `config/packages/kimai.yaml` (permission
 
 ## 3. Domain data model
 
-The core fact table is **`kimai2_timesheet`**. Everything else either scopes who can see work, or turns timesheets into money/documents.
+The core fact table is `kimai2_timesheet`. Everything else either scopes who can see work, or turns timesheets into money/documents.
 
 ```
 Customer

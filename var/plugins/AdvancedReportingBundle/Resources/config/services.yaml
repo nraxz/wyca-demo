@@ -1,0 +1,19 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+        bind:
+            $bauNamePrefix: '%advanced_reporting.bau_name_prefix%'
+            $defaultDailyCapacitySeconds: '%advanced_reporting.default_daily_capacity_seconds%'
+
+    KimaiPlugin\AdvancedReportingBundle\:
+        resource: '../../*'
+        exclude:
+            - '../../Entity/'
+            - '../../Migrations/'
+            - '../../Resources/'
+
+    KimaiPlugin\AdvancedReportingBundle\Controller\:
+        resource: '../../Controller'
+        tags: ['controller.service_arguments']

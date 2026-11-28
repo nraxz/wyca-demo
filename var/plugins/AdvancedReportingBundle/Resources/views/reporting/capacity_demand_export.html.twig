@@ -1,0 +1,26 @@
+<table>
+    <thead>
+    <tr>
+        <th>Group</th>
+        <th>Capacity (hours)</th>
+        <th>Recorded (hours)</th>
+        <th>Planned (hours)</th>
+        <th>Demand (hours)</th>
+        <th>Utilisation %</th>
+        <th>Gap (hours)</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.group }}</td>
+            <td>{{ row.capacity|duration(true) }}</td>
+            <td>{{ row.recorded|duration(true) }}</td>
+            <td>{{ row.planned|duration(true) }}</td>
+            <td>{{ row.demand|duration(true) }}</td>
+            <td>{{ row.utilisation ?? '' }}</td>
+            <td>{{ row.gap|duration(true) }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

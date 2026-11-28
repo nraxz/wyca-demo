@@ -1,0 +1,22 @@
+<table>
+    <thead>
+    <tr>
+        <th>User</th>
+        <th>Expected days</th>
+        <th>Recorded days</th>
+        <th>Duration (hours)</th>
+        <th>Completion %</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.user }}</td>
+            <td>{{ row.expectedDays }}</td>
+            <td>{{ row.recordedDays }}</td>
+            <td>{{ row.duration|duration(true) }}</td>
+            <td>{{ row.completionRate ?? '' }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

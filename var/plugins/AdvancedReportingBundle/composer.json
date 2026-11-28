@@ -1,0 +1,31 @@
+{
+    "name": "aariva/advanced-reporting-bundle",
+    "description": "Advanced Reporting (by Aariva) — organisational reporting for Kimai: capacity and demand, activity breakdown, project vs BAU, finance capitalisation, and adoption/data quality.",
+    "homepage": "https://aariva.co.uk",
+    "type": "kimai-plugin",
+    "version": "1.0.0",
+    "keywords": [
+        "kimai",
+        "kimai-plugin",
+        "reporting",
+        "aariva"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Aariva",
+            "homepage": "https://aariva.co.uk"
+        }
+    ],
+    "extra": {
+        "kimai": {
+            "require": 27300,
+            "name": "Advanced Reporting"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "KimaiPlugin\\AdvancedReportingBundle\\": ""
+        }
+    }
+}

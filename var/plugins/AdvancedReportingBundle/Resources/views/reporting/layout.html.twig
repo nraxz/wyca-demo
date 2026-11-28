@@ -1,0 +1,35 @@
+{% extends 'reporting/layout.html.twig' %}
+
+{% set advanced_report_title = page_setup is defined
+    ? page_setup.title|trans({}, page_setup.translationDomain)
+    : (report_title is defined ? report_title|trans : 'reporting.advanced'|trans) %}
+
+{% block title %}{{ advanced_report_title }}{% endblock %}
+
+{% block page_title %}{{ advanced_report_title }}{% endblock %}
+
+{# page_setup without actionName normally hides page_header (and thus breadcrumbs) — force it on #}
+{% block page_header %}
+    {{ block('page_intro') }}
+{% endblock %}
+
+{% block breadcrumb %}
+    {% from "macros/breadcrumb.html.twig" import breadcrumb %}
+    {{ breadcrumb({
+        ('menu.reporting'|trans): path('reporting'),
+        ('reporting.advanced'|trans): path('reporting') ~ '#advanced-reporting',
+        (advanced_report_title): '#'
+    }) }}
+{% endblock %}
+
+{% block report_form_layout %}
+    {{ form_widget(form.dateRange) }}
+    {{ form_widget(form.directorate, {'attr': {'class': 'form-select'}}) }}
+    {{ form_widget(form.team, {'label': false, 'placeholder': 'team'}) }}
+    {% if form.member is defined %}
+        {{ form_widget(form.member, {'label': false, 'placeholder': 'advanced_reporting.filter.all_members'|trans}) }}
+    {% endif %}
+    {{ form_widget(form.customer, {'label': false, 'placeholder': 'customer'}) }}
+    {% from '@theme/components/buttons.html.twig' import submit_button %}
+    {{ submit_button('download', {'attr': {'formaction': path(export_route)}, 'icon': 'download', 'combined': false}) }}
+{% endblock %}

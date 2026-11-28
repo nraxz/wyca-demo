@@ -1,0 +1,30 @@
+<table>
+    <thead>
+    <tr>
+        <th>Project</th>
+        <th>Customer</th>
+        <th>Capitalisable</th>
+        <th>Cost centre</th>
+        <th>Duration (hours)</th>
+        {% if show_rates %}
+            <th>Rate</th>
+            <th>Internal rate</th>
+        {% endif %}
+    </tr>
+    </thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.project }}</td>
+            <td>{{ row.customer }}</td>
+            <td>{% if row.capitalisable %}yes{% else %}no{% endif %}</td>
+            <td>{{ row.costCentre }}</td>
+            <td>{{ row.duration|duration(true) }}</td>
+            {% if show_rates %}
+                <td>{{ row.rate }}</td>
+                <td>{{ row.internalRate }}</td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
